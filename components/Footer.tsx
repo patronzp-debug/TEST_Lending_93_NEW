@@ -59,7 +59,7 @@ export default function Footer() {
           <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
             <Image
               src="/logos/93_optb/Logo_section_hero.webp"
-              alt="93 ОПТБ Логотип"
+              alt="93 ОБРЕБ Логотип"
               width={48}
               height={48}
               className="object-contain"
@@ -74,7 +74,7 @@ export default function Footer() {
                 letterSpacing: '0.06em',
                 textTransform: 'uppercase',
               }}>
-                93 ОПТБ
+                93 ОБРЕБ
               </span>
               <span style={{
                 display: 'block',
@@ -85,7 +85,7 @@ export default function Footer() {
                 textTransform: 'uppercase',
                 marginTop: '3px',
               }}>
-                Окремий Протитанковий Батальйон
+                Окремий Батальйон Радіоелектронної Боротьби
               </span>
             </div>
           </div>
@@ -177,7 +177,7 @@ export default function Footer() {
             letterSpacing: '0.12em',
             textTransform: 'uppercase',
           }}>
-            © {YEAR} · 93 ОПТБ · Всі права захищені
+            © {YEAR} · 93 ОБРЕБ · Всі права захищені
           </p>
           <p style={{
             fontFamily: 'var(--font-roboto-mono)',

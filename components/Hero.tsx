@@ -194,7 +194,7 @@ export default function Hero() {
       {/* ---- Priority Poster Image for LCP ---- */}
       <Image
         src="/images/hero-poster.png"
-        alt="93 ОПТБ бойова робота"
+        alt="93 ОБРЕБ бойова робота"
         fill
         priority
         fetchPriority="high"
@@ -272,7 +272,7 @@ export default function Hero() {
               textShadow: '0 2px 40px rgba(0,0,0,0.9), 0 0 60px rgba(8,8,8,0.5)',
             }}
           >
-            93 окремий протитанковий батальйон
+            93 окремий батальйон радіоелектронної боротьби
           </motion.h1>
         </div>
 

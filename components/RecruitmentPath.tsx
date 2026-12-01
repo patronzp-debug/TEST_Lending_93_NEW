@@ -55,7 +55,7 @@ const STEPS = [
     shortLabel: 'Служба',
     title: 'Початок служби',
     description:
-      'Ти стаєш частиною 93-го ОПТБ. Виконання бойових (спеціальних) завдань у складі досвідченої команди. Разом з нами до Перемоги.',
+      'Ти стаєш частиною 93-го ОБРЕБ. Виконання бойових (спеціальних) завдань у складі досвідченої команди. Разом з нами до Перемоги.',
     image: '/images/recruitment_path/5 step.webp',
     bgGradient: 'linear-gradient(135deg, #f5f0f8 0%, #e8e0ed 100%)',
   },
@@ -568,7 +568,7 @@ function SectionHeader() {
           maxWidth: '520px',
         }}
       >
-        5 кроків від рішення — до початку служби в лавах 93-го ОПТБ
+        5 кроків від рішення — до початку служби в лавах 93-го ОБРЕБ
       </motion.p>
 
       {/* Accent divider */}
@@ -597,7 +597,7 @@ export default function RecruitmentPath() {
   return (
     <section
       id="recruitment-path"
-      aria-label="Шлях рекрутингу — етапи вступу до 93 ОПТБ"
+      aria-label="Шлях рекрутингу — етапи вступу до 93 ОБРЕБ"
       style={{
         background: '#ffffff',
         color: '#080808',

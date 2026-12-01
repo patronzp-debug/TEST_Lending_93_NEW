@@ -29,7 +29,7 @@ export default function ShareInformation() {
     if (navigator.share) {
       try {
         await navigator.share({
-          title: '93 ОПТБ | Рекрутинг',
+          title: '93 ОБРЕБ | Рекрутинг',
           text: 'Допоможіть знайти свого спеціаліста.',
           url: getUrl(),
         })
@@ -46,7 +46,7 @@ export default function ShareInformation() {
     <section ref={sectionRef} aria-labelledby="share-information-title" className="share-information-section">
       <div className="share-information-inner">
         <div>
-          <span className="tactical-tag mb-4 inline-flex">Передай далі / 93 ОПТБ</span>
+          <span className="tactical-tag mb-4 inline-flex">Передай далі / 93 ОБРЕБ</span>
           <motion.h2
             id="share-information-title"
             className="share-information-title text-[clamp(1.8rem,4vw,3.2rem)] text-white"

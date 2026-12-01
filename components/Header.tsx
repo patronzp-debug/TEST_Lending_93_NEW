@@ -17,7 +17,7 @@ const NAV_LINKS = [
   { label: 'FAQ', href: '#faq', icon: MessageCircleQuestionMark },
 ]
 
-const BRAND_WORDS = ['ОКРЕМИЙ', 'ПРОТИТАНКОВИЙ', 'БАТАЛЬЙОН'] as const
+const BRAND_WORDS = ['ОКРЕМИЙ БАТАЛЬЙОН', 'РАДІОЕЛЕКТРОННОЇ', 'БОРОТЬБИ'] as const
 const MOBILE_JOIN_LABEL = 'Приєднатися'
 
 const mobilePanelStyle: CSSProperties = {
@@ -170,7 +170,7 @@ export default function Header() {
               >
                 <Image
                   src="/logos/93_optb/Logo_section_hero.webp"
-                  alt="93 ОПТБ Логотип"
+                  alt="93 ОБРЕБ Логотип"
                   width={140}
                   height={140}
                   priority
@@ -249,7 +249,7 @@ export default function Header() {
               <motion.div layoutId="brand-logo" style={{ originX: 0.5, originY: 0.5 }}>
                 <Image
                   src="/logos/93_optb/Logo_section_hero.webp"
-                  alt="93 ОПТБ Логотип"
+                  alt="93 ОБРЕБ Логотип"
                   width={44}
                   height={44}
                   className="object-contain"
@@ -402,7 +402,7 @@ export default function Header() {
                 >
                   <Image
                     src="/logos/93_optb/Logo_section_hero.webp"
-                    alt="93 ОПТБ Логотип"
+                    alt="93 ОБРЕБ Логотип"
                     width={44}
                     height={44}
                     className="object-contain"

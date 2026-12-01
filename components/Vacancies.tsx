@@ -196,7 +196,7 @@ function SectionHeader({ inView }: { inView: boolean }) {
         animate={inView ? { opacity: 1 } : { opacity: 0 }}
         transition={{ duration: 0.6, delay: 0.4 }}
       >
-        {VACANCIES.length} активних позицій · 93 ОПТБ
+        {VACANCIES.length} активних позицій · 93 ОБРЕБ
       </motion.p>
     </div>
   )

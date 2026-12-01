@@ -643,7 +643,7 @@ export default function RecruitingForm() {
                   textTransform: 'uppercase',
                 }}
               >
-                93 ОПТБ · Операція активна
+                93 ОБРЕБ · Операція активна
               </motion.span>
             </motion.div>
           ) : (

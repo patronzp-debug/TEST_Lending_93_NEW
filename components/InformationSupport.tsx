@@ -20,7 +20,7 @@ const CHANNELS = [
   },
   {
     name: 'Facebook',
-    description: 'Офіційні публікації 93 ОПТБ',
+    description: 'Офіційні публікації 93 ОБРЕБ',
     icon: '/icons/footer_svg/facebook.svg',
     href: 'https://www.facebook.com/profile.php?id=61591548422987',
   },
@@ -54,7 +54,7 @@ export default function InformationSupport() {
           animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
           transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
         >
-          <span className="tactical-tag mb-5 inline-flex">Інформаційна підтримка / 93 ОПТБ</span>
+          <span className="tactical-tag mb-5 inline-flex">Інформаційна підтримка / 93 ОБРЕБ</span>
           <motion.h2
             id="information-support-title"
             className="information-support-title"
@@ -83,7 +83,7 @@ export default function InformationSupport() {
                 lineHeight: 'inherit',
               }}
             >
-              🇺🇦 Підтримай 93 ОПТБ
+              🇺🇦 Підтримай 93 ОБРЕБ
             </span>
             <span
               className="information-support-title-secondary"
@@ -114,7 +114,7 @@ export default function InformationSupport() {
           animate={inView ? { opacity: 1 } : { opacity: 0 }}
           transition={{ duration: 0.6, delay: 0.35 }}
         >
-          Підпишись на офіційні сторінки 93 ОПТБ:
+          Підпишись на офіційні сторінки 93 ОБРЕБ:
         </motion.p>
 
         <div className="information-support-cards mt-6">
@@ -130,7 +130,7 @@ export default function InformationSupport() {
               transition={{ duration: 0.55, delay: 0.45 + index * 0.12, ease: [0.16, 1, 0.3, 1] }}
             >
               <div className="flex min-w-0 items-center gap-4">
-                <Image src={channel.icon} alt={`${channel.name} 93 ОПТБ`} width={34} height={34} className="h-8 w-8 object-contain opacity-80 transition-opacity group-hover:opacity-100" />
+                <Image src={channel.icon} alt={`${channel.name} 93 ОБРЕБ`} width={34} height={34} className="h-8 w-8 object-contain opacity-80 transition-opacity group-hover:opacity-100" />
                 <div className="min-w-0">
                   <strong className="block font-[var(--font-oswald)] text-[1.25rem] uppercase tracking-[0.04em] text-[#ececec]">{channel.name}</strong>
                   <p className="information-support-card-description">{channel.description}</p>

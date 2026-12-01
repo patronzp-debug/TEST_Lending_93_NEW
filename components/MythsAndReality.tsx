@@ -27,7 +27,7 @@ const MYTHS: MythCard[] = [
     myth: 'Мене одразу відправлять на штурм.',
     realityHighlight: 'Наша специфіка',
     realityText:
-      ' — точкова робота по бронетехніці ворога з підготовлених і замаскованих позицій, а також логістика та розвідка.',
+      ' — придушення ворожих дронів і зв’язку з підготовлених і замаскованих позицій, а також радіорозвідка та логістика.',
   },
   {
     id: 'myth-3',
@@ -529,7 +529,7 @@ export default function MythsAndReality() {
     <section
       ref={sectionRef}
       id="myths-and-reality"
-      aria-label="Міфи та реальність про службу у 93 ОПТБ"
+      aria-label="Міфи та реальність про службу у 93 ОБРЕБ"
       style={{
         background: '#080808',
         padding: 'clamp(80px, 10vw, 160px) clamp(20px, 5vw, 80px)',
