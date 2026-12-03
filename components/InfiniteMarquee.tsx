@@ -20,8 +20,6 @@ const SLIDER_IMAGES = [
   '/images/about/slider_img/9.webp',
   '/images/about/slider_img/10.webp',
   '/images/about/slider_img/12.webp',
-  '/images/about/slider_img/13.webp',
-  '/images/about/slider_img/14.webp',
 ]
 
 /* ─────────────────────────────────────────────────────────────
