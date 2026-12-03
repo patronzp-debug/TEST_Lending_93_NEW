@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# temporary media uploads
+/public/images/bufer_img/
+/public/videos/bufer_videos/

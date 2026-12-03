@@ -319,7 +319,7 @@ export default function Hero() {
               letterSpacing: '0.2em',
             }}
           >
-            пали ворожу броню разом з нами
+            ЗАКРИВАЙ НЕБО ВІД ВОРОЖИХ ОЧЕЙ РАЗОМ З НАМИ
           </motion.p>
         </div>
 
