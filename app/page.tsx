@@ -38,7 +38,7 @@ const structuredData = [
     description:
       'Офіційний рекрутинговий портал 93 батальйону ЗСУ, 93 окремого батальйону радіоелектронної боротьби.',
     email: 'army93optb@gmail.com',
-    telephone: '+380971068514',
+    telephone: '+380950281894',
     sameAs: ['https://t.me/rekruting_93optb'],
   },
 ]
