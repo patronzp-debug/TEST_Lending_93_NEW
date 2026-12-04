@@ -1,7 +1,8 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import Image from 'next/image'
+import RecruitmentCollage from './RecruitmentCollage'
+import styles from './RecruitmentCollage.module.css'
 import { motion, useScroll, useTransform } from 'framer-motion'
 
 /* ============================================================
@@ -213,294 +214,6 @@ function MobileTimeline() {
 }
 
 /* ============================================================
-   DESKTOP IMAGE PANEL — sticky з preloaded cross-fade
-   ============================================================ */
-
-function DesktopImagePanel({ activeIndex }: { activeIndex: number }) {
-  const step = STEPS[activeIndex] ?? STEPS[0]
-
-  return (
-    <div className="sticky top-[120px] h-[70vh] w-full flex items-center justify-center">
-      <div className="relative h-full w-full overflow-hidden rounded-[8px] bg-[#f0f0f0]">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0"
-          style={{ background: step.bgGradient }}
-        />
-
-        {STEPS.map((imageStep, i) => (
-          <motion.div
-            key={imageStep.index}
-            aria-hidden={i !== activeIndex}
-            animate={{ opacity: i === activeIndex ? 1 : 0 }}
-            transition={{ duration: 0.45, ease: EASE }}
-            className="absolute inset-0 rounded-[8px]"
-            style={{ zIndex: i === activeIndex ? 2 : 1 }}
-          >
-            <Image
-              src={imageStep.image}
-              alt={imageStep.title}
-              fill
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              loading="eager"
-              preload={i === 0}
-              className="rounded-[8px] object-cover"
-            />
-          </motion.div>
-        ))}
-
-        <div
-          className="absolute bottom-0 left-0 right-0 z-10 flex items-center justify-between px-5 py-4"
-          style={{ background: 'linear-gradient(to top, rgba(255,255,255,0.9) 0%, transparent 100%)' }}
-        >
-          <span
-            className="border px-2 py-0.5 uppercase"
-            style={{
-              fontFamily: 'var(--font-roboto-mono)',
-              fontSize: '0.56rem',
-              letterSpacing: '0.2em',
-              color: '#ff5a00',
-              borderColor: 'rgba(255,90,0,0.3)',
-              background: 'rgba(255,90,0,0.06)',
-            }}
-          >
-            {step.tag}
-          </span>
-          <span
-            className="uppercase"
-            style={{
-              fontFamily: 'var(--font-oswald)',
-              fontSize: '0.78rem',
-              fontWeight: 700,
-              letterSpacing: '0.08em',
-              color: '#080808',
-            }}
-          >
-            {step.shortLabel}
-          </span>
-        </div>
-      </div>
-
-      {/* Progress dots */}
-      <div
-        role="tablist"
-        aria-label="Прогрес кроків"
-        className="absolute bottom-[-24px] left-1 flex gap-2"
-      >
-        {STEPS.map((_, i) => (
-          <motion.div
-            key={i}
-            role="tab"
-            aria-selected={i === activeIndex}
-            animate={{
-              backgroundColor:
-                i === activeIndex ? '#ff5a00' : i < activeIndex ? 'rgba(255,90,0,0.35)' : '#d8d8d8',
-              scale: i === activeIndex ? 1.5 : 1,
-            }}
-            transition={{ duration: 0.35 }}
-            className="h-1.5 w-1.5 rounded-full"
-          />
-        ))}
-      </div>
-    </div>
-  )
-}
-
-/* ============================================================
-   DESKTOP STEP ITEM — права колонка
-   ============================================================ */
-
-function DesktopStepItem({
-  step,
-  index,
-  isActive,
-  isLast,
-  setRef,
-}: {
-  step: (typeof STEPS)[number]
-  index: number
-  isActive: boolean
-  isLast: boolean
-  setRef: (node: HTMLDivElement | null) => void
-}) {
-  return (
-    <motion.div
-      ref={setRef}
-      data-step-index={index}
-      initial={{ opacity: 0, y: 32 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-8% 0px' }}
-      transition={{ duration: 0.7, ease: EASE }}
-      className="min-h-[70vh] flex flex-col justify-center py-12"
-    >
-      <div className="flex gap-6">
-        {/* Індикатор: dot + вертикальна лінія */}
-        <div className="flex shrink-0 flex-col items-center pt-[5px]">
-          <motion.div
-            animate={{
-              backgroundColor: isActive ? '#ff5a00' : '#d4d4d4',
-              scale: isActive ? 1.4 : 1,
-              boxShadow: isActive
-                ? '0 0 0 7px rgba(255,90,0,0.1), 0 0 22px rgba(255,90,0,0.3)'
-                : 'none',
-            }}
-            transition={{ duration: 0.45, ease: EASE }}
-            style={{
-              width: '16px',
-              height: '16px',
-              borderRadius: '50%',
-              border: '2px solid #ffffff',
-              flexShrink: 0,
-              zIndex: 1,
-            }}
-          />
-          {!isLast && (
-            <motion.div
-              animate={{ backgroundColor: isActive ? '#ff5a00' : '#e4e4e4' }}
-              transition={{ duration: 0.45 }}
-              className="mt-2 min-h-12 w-0.5 flex-1 rounded-sm"
-            />
-          )}
-        </div>
-
-        {/* Текст */}
-        <div className="flex flex-1 flex-col gap-2.5">
-          <motion.span
-            animate={{ color: isActive ? '#ff5a00' : '#777777' }}
-            transition={{ duration: 0.35 }}
-            className="uppercase"
-            style={{
-              fontFamily: 'var(--font-roboto-mono)',
-              fontSize: '0.58rem',
-              fontWeight: 500,
-              letterSpacing: '0.2em',
-            }}
-          >
-            {step.tag}
-          </motion.span>
-
-          <motion.h3
-            animate={{ color: isActive ? '#080808' : '#777777' }}
-            transition={{ duration: 0.4 }}
-            className="m-0 uppercase"
-            style={{
-              fontFamily: 'var(--font-oswald)',
-              fontSize: 'clamp(1.4rem, 2.5vw, 2.1rem)',
-              fontWeight: 700,
-              letterSpacing: '-0.01em',
-              lineHeight: 1.1,
-            }}
-          >
-            {step.title}
-          </motion.h3>
-
-          <motion.p
-            animate={{ color: isActive ? '#666666' : '#777777', opacity: isActive ? 1 : 0.7 }}
-            transition={{ duration: 0.45 }}
-            className="m-0 max-w-[440px]"
-            style={{
-              fontFamily: 'var(--font-roboto-mono)',
-              fontSize: 'clamp(0.7rem, 1.1vw, 0.83rem)',
-              lineHeight: 1.8,
-            }}
-          >
-            {step.description}
-          </motion.p>
-
-          {/* Accent divider — видно лише при активному */}
-          <motion.div
-            animate={{ scaleX: isActive ? 1 : 0, opacity: isActive ? 1 : 0 }}
-            transition={{ duration: 0.5, ease: EASE }}
-            className="h-0.5 w-10 rounded-sm bg-[#ff5a00]"
-            style={{ transformOrigin: 'left center' }}
-          />
-        </div>
-      </div>
-    </motion.div>
-  )
-}
-
-/* ============================================================
-   DESKTOP LAYOUT — sticky ліворуч + прокрутка праворуч
-   ============================================================ */
-
-function DesktopLayout() {
-  const [activeIndex, setActiveIndex] = useState(0)
-  const stepRefs = useRef<Array<HTMLDivElement | null>>([])
-  const visibleStepIndexes = useRef(new Set<number>())
-
-  useEffect(() => {
-    const visibleIndexes = visibleStepIndexes.current
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          const index = Number((entry.target as HTMLElement).dataset.stepIndex)
-          if (Number.isNaN(index)) return
-
-          if (entry.isIntersecting) {
-            visibleIndexes.add(index)
-          } else {
-            visibleIndexes.delete(index)
-          }
-        })
-
-        if (visibleIndexes.size === 0) return
-
-        const viewportCenter = window.innerHeight / 2
-        const nextIndex = Array.from(visibleIndexes).reduce((closestIndex, index) => {
-          const closestEl = stepRefs.current[closestIndex]
-          const el = stepRefs.current[index]
-          if (!closestEl || !el) return closestIndex
-
-          const closestCenter = closestEl.getBoundingClientRect().top + closestEl.offsetHeight / 2
-          const center = el.getBoundingClientRect().top + el.offsetHeight / 2
-
-          return Math.abs(center - viewportCenter) < Math.abs(closestCenter - viewportCenter)
-            ? index
-            : closestIndex
-        })
-
-        setActiveIndex(nextIndex)
-      },
-      { rootMargin: '-40% 0px -40% 0px', threshold: 0 }
-    )
-
-    stepRefs.current.forEach((stepEl) => {
-      if (stepEl) observer.observe(stepEl)
-    })
-
-    return () => {
-      observer.disconnect()
-      visibleIndexes.clear()
-    }
-  }, [])
-
-  return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 relative w-full">
-      <div className="relative">
-        <DesktopImagePanel activeIndex={activeIndex} />
-      </div>
-
-      <div className="flex flex-col w-full">
-        {STEPS.map((step, i) => (
-          <DesktopStepItem
-            key={step.index}
-            step={step}
-            index={i}
-            isActive={i === activeIndex}
-            isLast={i === STEPS.length - 1}
-            setRef={(node) => {
-              stepRefs.current[i] = node
-            }}
-          />
-        ))}
-      </div>
-    </div>
-  )
-}
-
-/* ============================================================
    SECTION HEADER
    ============================================================ */
 
@@ -598,13 +311,7 @@ export default function RecruitmentPath() {
     <section
       id="recruitment-path"
       aria-label="Шлях рекрутингу — етапи вступу до 93 ОБРЕБ"
-      style={{
-        background: '#ffffff',
-        color: '#080808',
-        padding: 'clamp(80px, 10vw, 160px) clamp(20px, 5vw, 80px)',
-        position: 'relative',
-        overflow: 'clip',
-      }}
+      className={styles.section}
     >
       {/* Верхня оранжева акцентна лінія (перехід від темного фону) */}
       <div
@@ -619,17 +326,16 @@ export default function RecruitmentPath() {
         }}
       />
 
-      <div style={{ maxWidth: '1280px', margin: '0 auto', position: 'relative' }}>
-        <SectionHeader />
-
+      <div className={styles.content}>
         {/* Mobile/Tablet: вертикальний Timeline (< 1024px) */}
         <div className="block lg:hidden">
+          <SectionHeader />
           <MobileTimeline />
         </div>
 
-        {/* Desktop: Sticky Scroll (>= 1024px) */}
+        {/* Desktop: фотоколаж (>= 1024px) */}
         <div className="hidden lg:block">
-          <DesktopLayout />
+          <RecruitmentCollage steps={STEPS} />
         </div>
       </div>
     </section>

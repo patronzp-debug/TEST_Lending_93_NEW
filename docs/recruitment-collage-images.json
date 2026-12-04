@@ -1,0 +1,26 @@
+{
+  "generator": "Built-in image_gen tool",
+  "purpose": "Illustrative photographs for the desktop recruitment collage; fictional people and scenes.",
+  "assets": [
+    {
+      "name": "application",
+      "file": "public/images/recruitment_path/collage/application.webp",
+      "prompt": "Use case: photorealistic-natural. Asset type: photograph for an editorial collage on a Ukrainian recruitment website. Generate one photorealistic landscape photograph, 3:2 aspect ratio. Style: warm, understated contemporary documentary lifestyle photography, natural window or afternoon light, muted olive and cream, dark charcoal shadows, subtle film grain, authentic textures, no glossy commercial posing, no orange/teal grading. No text, letters, captions, logos, watermarks or graphic overlays. All people are fictional adults. Scene: close detail of an adult in a charcoal wool sweater holding a black smartphone naturally with both hands at a worn wooden table beside a window, soft daylight, a ceramic coffee cup near the edge. Face outside frame. Smartphone rear faces the viewer, screen not visible. Hands and phone in center-right, wooden table across lower portion, quiet home background out of focus. Warm everyday atmosphere, anatomically correct fingers."
+    },
+    {
+      "name": "phone-call",
+      "file": "public/images/recruitment_path/collage/phone-call.webp",
+      "prompt": "Use case: photorealistic-natural. Asset type: photograph for an editorial collage on a Ukrainian recruitment website. Generate one photorealistic landscape photograph, 3:2 aspect ratio. Style: warm, understated contemporary documentary lifestyle photography, natural window or afternoon light, muted olive and cream, dark charcoal shadows, subtle film grain, authentic textures, no glossy commercial posing, no orange/teal grading. No text, letters, captions, logos, watermarks or graphic overlays. All people are fictional adults. Scene: a fictional woman around thirty in a simple dark olive sweater sitting beside a tall old apartment window, calmly listening to a phone held to her ear, candid profile and three quarter view. Place her entirely in the RIGHT HALF of the frame, her head near upper right and shoulders near lower right. LEFT HALF is a softly lit plain dark interior wall with subtle shadow and ample empty space for separately typeset white website copy. Warm afternoon sun from the window at far right, softly blurred autumn foliage outside, thoughtful natural expression, realistic skin."
+    },
+    {
+      "name": "training",
+      "file": "public/images/recruitment_path/collage/training.webp",
+      "prompt": "Use case: photorealistic-natural. Asset type: photograph for an editorial collage on a Ukrainian recruitment website. Generate one photorealistic landscape photograph, 3:2 aspect ratio. Style: warm, understated contemporary documentary lifestyle photography, natural window or afternoon light, muted olive and cream, dark charcoal shadows, subtle film grain, authentic textures, no glossy commercial posing, no orange/teal grading. No text, letters, captions, logos, watermarks or graphic overlays. All people are fictional adults. Scene: a quiet modest training classroom, empty wooden desks and chairs, a slightly open plain notebook and pen on the nearest desk, soft warm afternoon sunlight falling through tall windows on the left, an out-of-focus blank chalkboard behind. Eye-level documentary composition with tactile desk foreground and gentle depth. No people, writing, charts, symbols or legible lettering. Inviting atmosphere of preparation and learning, not a luxury office."
+    },
+    {
+      "name": "team",
+      "file": "public/images/recruitment_path/collage/team.webp",
+      "prompt": "Use case: photorealistic-natural. Asset type: photograph for an editorial collage on a Ukrainian recruitment website. Generate one photorealistic landscape photograph, 3:2 aspect ratio. Style: warm, understated contemporary documentary lifestyle photography, natural window or afternoon light, muted olive and cream, dark charcoal shadows, subtle film grain, authentic textures, no glossy commercial posing, no orange/teal grading. No text, letters, captions, logos, watermarks or graphic overlays. All people are fictional adults. Scene: three fictional adult Ukrainian service members in simple muted olive field clothing, casually standing together outdoors at the edge of a training campus during warm late afternoon. Seen from behind and in partial side profile, natural relaxed conversation, no weapons, no helmets, no tactical action, no insignia, flags, unit badges or readable text. Place the group in the RIGHT HALF of the composition. LEFT HALF has a darker softly blurred wall and trees with generous negative space for separately typeset white website copy. Quiet human sense of belonging, warm natural light, grounded documentary realism."
+    }
+  ]
+}
