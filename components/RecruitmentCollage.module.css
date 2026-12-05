@@ -2,7 +2,7 @@
   position: relative;
   overflow: clip;
   padding: clamp(80px, 10vw, 160px) clamp(20px, 5vw, 80px);
-  background: #fff;
+  background: #f3f0e8;
   color: #080808;
 }
 
@@ -234,5 +234,209 @@
 
   .content {
     max-width: none;
+  }
+}
+
+@media (max-width: 63.999rem) {
+  .section {
+    padding-block: clamp(4rem, 9vw, 6rem);
+    padding-inline: clamp(1rem, 4vw, 2.5rem);
+  }
+
+  .content {
+    max-width: 52rem;
+  }
+
+  .collage {
+    --content-gutter: 0px;
+    --content-width: 100%;
+  }
+
+  .header {
+    padding-bottom: clamp(1.5rem, 4vw, 2rem);
+  }
+
+  .eyebrow {
+    margin-bottom: 0.75rem;
+    font-size: 0.72rem;
+  }
+
+  .headingRow {
+    gap: 1rem;
+  }
+
+  .headingRow h2 {
+    font-size: clamp(2.75rem, 8vw, 5rem);
+  }
+
+  .headingRule {
+    height: 0.75rem;
+  }
+
+  .intro {
+    max-width: 34rem;
+    font-size: 0.78rem;
+  }
+
+  .steps {
+    gap: clamp(1rem, 2.5vw, 1.5rem);
+  }
+
+  .splitStep {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-height: clamp(17rem, 34vw, 22rem);
+  }
+
+  .stepCopy {
+    gap: clamp(0.75rem, 2vw, 1.25rem);
+    padding: clamp(1rem, 3vw, 1.75rem);
+  }
+
+  .number {
+    font-size: clamp(5rem, 12vw, 8rem);
+  }
+
+  .words h3 {
+    font-size: clamp(1.5rem, 3.8vw, 2.25rem);
+  }
+
+  .words p {
+    margin-top: 0.75rem;
+    font-size: clamp(0.82rem, 1.6vw, 0.95rem);
+  }
+
+  .featureStep {
+    min-height: clamp(22rem, 48vw, 30rem);
+  }
+
+  .featureStep:nth-child(2) {
+    background: #23231e;
+  }
+
+  .featureStep .stepCopy {
+    width: min(58%, 27rem);
+    margin-inline-start: clamp(1.25rem, 5vw, 3rem);
+    padding-block: 2rem;
+  }
+
+  .featureStep .number {
+    font-size: clamp(5rem, 11vw, 7.5rem);
+  }
+
+  .featureStep .words h3 {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+  }
+
+  .typeStep .stepCopy {
+    grid-template-columns: minmax(7rem, 24%) minmax(0, 1fr);
+    gap: clamp(1rem, 4vw, 2rem);
+    padding: 1.5rem 1.25rem;
+  }
+
+  .typeStep .number {
+    font-size: clamp(7rem, 17vw, 11rem);
+  }
+
+  .typeStep .words h3 {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+  }
+}
+
+@media (max-width: 40rem) {
+  .section {
+    padding-block: 4rem;
+    padding-inline: 1rem;
+  }
+
+  .headingRow {
+    align-items: flex-end;
+  }
+
+  .headingRow h2 {
+    font-size: clamp(2.45rem, 11vw, 3.5rem);
+  }
+
+  .headingRule {
+    height: 0.5rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .steps {
+    gap: 1rem;
+  }
+
+  .splitStep {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .splitStep .photo {
+    aspect-ratio: 1.55;
+  }
+
+  .splitStep .stepCopy {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    padding: 1.25rem 0.25rem 1.5rem;
+  }
+
+  .splitStep .number {
+    font-size: clamp(4.5rem, 19vw, 6.5rem);
+  }
+
+  .splitStep .words h3 {
+    font-size: clamp(1.55rem, 7vw, 2rem);
+  }
+
+  .splitStep .words p {
+    font-size: 0.85rem;
+  }
+
+  .featureStep {
+    min-height: 24rem;
+  }
+
+  .featureStep .stepCopy {
+    width: auto;
+    margin: 0;
+    padding: 1.5rem;
+  }
+
+  .featureStep .number {
+    font-size: 5rem;
+  }
+
+  .featureStep .words h3 {
+    font-size: clamp(1.8rem, 8vw, 2.4rem);
+  }
+
+  .featureStep .words p {
+    font-size: 0.88rem;
+  }
+
+  .featureStep:nth-child(2) .image {
+    object-position: 78% 24%;
+  }
+
+  .featureStep:nth-child(5) .image {
+    object-position: 90% 42%;
+  }
+
+  .typeStep .stepCopy {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 1.25rem 0.25rem;
+  }
+
+  .typeStep .number {
+    font-size: clamp(5rem, 20vw, 7rem);
+  }
+
+  .typeStep .words h3 {
+    font-size: clamp(1.8rem, 8vw, 2.5rem);
+  }
+
+  .typeStep .words p {
+    font-size: 0.9rem;
   }
 }

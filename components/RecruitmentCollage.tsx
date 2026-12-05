@@ -77,8 +77,8 @@ export default function RecruitmentCollage({
                     alt={photo.alt}
                     fill
                     sizes={isFeature
-                      ? '100vw'
-                      : '(min-width: 1440px) 640px, 45vw'}
+                      ? '(min-width: 1440px) 1280px, 100vw'
+                      : '(max-width: 640px) 100vw, (max-width: 1023px) 50vw, (min-width: 1440px) 640px, 45vw'}
                     className={styles.image}
                   />
                 </div>
