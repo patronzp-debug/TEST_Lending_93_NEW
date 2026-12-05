@@ -212,9 +212,9 @@ export default function Hero() {
         aria-hidden="true"
       >
         {/* Chrome, Firefox, Opera — compact source */}
-        <source src="/videos/bg-main.webm" type="video/webm" />
+        <source src="/videos/bufer_videos/bg-main2.webm" type="video/webm" />
         {/* Safari, iOS, macOS — universal fallback */}
-        <source src="/videos/bg-main.mp4" type="video/mp4" />
+        <source src="/videos/bufer_videos/bg-main2.mp4" type="video/mp4" />
         <track kind="captions" srcLang="uk" label="Ukrainian" />
         Ваш браузер не підтримує відео.
       </video>
@@ -255,68 +255,51 @@ export default function Hero() {
       <div
         ref={contentRef}
         className="absolute inset-0 z-30 flex flex-col items-center justify-center px-6 text-center overflow-hidden"
-        style={{ willChange: 'filter, transform, opacity', paddingTop: '72px' }}
+        style={{ willChange: 'filter, transform, opacity', paddingBottom: '96px' }}
       >
 
-        {/* Line 1 — from LEFT */}
-        <div className="overflow-hidden w-full flex justify-center">
+        <motion.p
+          variants={fromTop}
+          initial="hidden"
+          animate={textVisible ? 'visible' : 'hidden'}
+          className="mb-5 flex items-center gap-3 text-[clamp(0.8rem,2.4vw,1.7rem)] font-medium uppercase tracking-[0.15em] text-[#B8B4AE]"
+          style={{ fontFamily: 'var(--font-oswald)', fontWeight: 600 }}
+        >
+          <span className="h-[2px] w-10 bg-[#EF762B] md:w-16" aria-hidden="true" />
+          93 окремий батальйон
+          <span className="h-[2px] w-10 bg-[#EF762B] md:w-16" aria-hidden="true" />
+        </motion.p>
+
+        <div className="flex w-full justify-center overflow-hidden px-2">
           <motion.h1
             variants={fromLeft}
             initial="hidden"
             animate={textVisible ? 'visible' : 'hidden'}
-            className="hero-line-1 text-[clamp(1.6rem,4.5vw,4.8rem)] font-black uppercase text-white leading-[1.05]"
+            className="hero-line-1 max-w-[1100px] text-[clamp(1.7rem,6.1vw,5.1rem)] font-bold uppercase leading-[1.05] text-[#ACA79F]"
             style={{
               fontFamily: 'var(--font-oswald)',
-              fontWeight: 900,
-              letterSpacing: '0.04em',
-              textShadow: '0 2px 40px rgba(0,0,0,0.9), 0 0 60px rgba(8,8,8,0.5)',
+              fontWeight: 700,
+              letterSpacing: '0.01em',
+              textShadow: '0 2px 8px rgba(0,0,0,0.55)',
             }}
           >
-            93 окремий батальйон радіоелектронної боротьби
+            Радіоелектронної<br className="hidden sm:block" /> боротьби
           </motion.h1>
         </div>
 
-        {/* Line 2 — from RIGHT */}
-        <div className="overflow-hidden w-full flex justify-center mt-2 md:mt-3">
-          <motion.p
-            variants={fromRight}
-            initial="hidden"
-            animate={textVisible ? 'visible' : 'hidden'}
-            className="hero-line-2 text-[clamp(1rem,2.8vw,2.8rem)] font-semibold uppercase tracking-[0.12em]"
-            style={{
-              fontFamily: 'var(--font-oswald)',
-              fontWeight: 600,
-              color: '#b0b0b0',
-              textShadow: '0 2px 20px rgba(0,0,0,0.8)',
-              letterSpacing: '0.12em',
-            }}
-          >
-            батальйон ЗСУ чекає тебе
-          </motion.p>
-        </div>
-
-        {/* Divider accent */}
-        <motion.div
-          initial={{ scaleX: 0, opacity: 0 }}
-          animate={textVisible ? { scaleX: 1, opacity: 1 } : { scaleX: 0, opacity: 0 }}
-          transition={{ duration: 0.7, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
-          className="w-[180px] md:w-[260px] h-px bg-gradient-to-r from-transparent via-[#ff5a00] to-transparent mt-6 mb-5"
-          aria-hidden="true"
-        />
-
-        {/* Line 3 — from TOP */}
-        <div className="overflow-hidden w-full flex justify-center">
+        {/* Tagline takes the former subtitle position */}
+        <div className="mt-7 flex w-full justify-center overflow-hidden px-4 md:mt-8">
           <motion.p
             variants={fromTop}
             initial="hidden"
             animate={textVisible ? 'visible' : 'hidden'}
-            className="hero-line-3 text-[clamp(0.8rem,2vw,1.6rem)] font-medium uppercase tracking-[0.2em]"
+            className="hero-line-3 text-[clamp(0.62rem,1.45vw,1.05rem)] font-medium uppercase tracking-[0.14em]"
             style={{
               fontFamily: 'var(--font-roboto-mono)',
               fontWeight: 500,
-              color: '#ff5a00',
-              textShadow: '0 0 30px rgba(255,90,0,0.5), 0 2px 10px rgba(0,0,0,0.7)',
-              letterSpacing: '0.2em',
+              color: '#EF762B',
+              textShadow: '0 2px 8px rgba(0,0,0,0.55)',
+              letterSpacing: '0.14em',
             }}
           >
             ЗАКРИВАЙ НЕБО ВІД ВОРОЖИХ ОЧЕЙ РАЗОМ З НАМИ
