@@ -212,9 +212,9 @@ export default function Hero() {
         aria-hidden="true"
       >
         {/* Chrome, Firefox, Opera — compact source */}
-        <source src="/videos/bufer_videos/bg-main2.webm" type="video/webm" />
+        <source src="/videos/bg-main.webm" type="video/webm" />
         {/* Safari, iOS, macOS — universal fallback */}
-        <source src="/videos/bufer_videos/bg-main2.mp4" type="video/mp4" />
+        <source src="/videos/bg-main.mp4" type="video/mp4" />
         <track kind="captions" srcLang="uk" label="Ukrainian" />
         Ваш браузер не підтримує відео.
       </video>
