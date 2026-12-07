@@ -5,8 +5,9 @@ import Image from 'next/image'
 import { motion, useInView } from 'framer-motion'
 import { Button } from '@/components/ui/button'
 import { ArrowRight } from 'lucide-react'
-import AnimatedList from '@/components/AnimatedList'
-import { type VacancyItem, VACANCIES, VACANCY_CATEGORIES } from '../constants/vacancies'
+import VacancyCatalog from '@/components/VacancyCatalog'
+import { type VacancyCategoryId, type VacancyItem, VACANCIES, VACANCY_CATEGORIES } from '../constants/vacancies'
+import styles from './Vacancies.module.css'
 
 /* ============================================================
    SINGLE VACANCY CARD — desktop Grid
@@ -19,22 +20,19 @@ interface CardProps {
 }
 
 const FILTER_TABS = [
-  { value: 'УСІ', label: 'УСІ' },
-  { value: 'Водії та Техніка', label: 'Водії та Техніка' },
-  { value: 'Медицина', label: 'Медицина' },
-  { value: 'Бойові Спеціальності', label: 'Бойові Спеціальності' },
-  { value: 'БПЛА / IT', label: 'СПЕЦІАЛІСТИ (БПЛА/IT)' },
-  { value: 'Адміністрація', label: 'АДМІНІСТРАЦІЯ ТА ЛОГІСТИКА' },
-]
+  { value: 'all', label: 'УСІ' },
+  ...VACANCY_CATEGORIES.map(category => ({ value: category.id, label: category.shortLabel })),
+] satisfies { value: VacancyCategoryId | 'all'; label: string }[]
 
-function getPriorityColor(priority: VacancyItem['priority']) {
+function getPriorityColor(priority: VacancyItem['status']) {
   if (priority === 'КРИТИЧНО') return '#ff2200'
   if (priority === 'ТЕРМІНОВО') return '#ff5a00'
   return '#8a8a8a'
 }
 
 function VacancyCard({ vacancy, index, inView }: CardProps) {
-  const priorityColor = getPriorityColor(vacancy.priority)
+  const status = vacancy.status ?? 'ВІДКРИТО'
+  const priorityColor = getPriorityColor(status)
 
   return (
     <motion.article
@@ -59,7 +57,7 @@ function VacancyCard({ vacancy, index, inView }: CardProps) {
       {/* Фоновое изображение (отображается всегда, изменяется при наведении) */}
       <div className="absolute inset-0 z-0 opacity-50 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none">
         <Image
-          src={vacancy.imageUrl || '/images/vacancies/placeholder.webp'}
+          src={vacancy.image}
           alt=""
           fill
           sizes="270px"
@@ -78,7 +76,7 @@ function VacancyCard({ vacancy, index, inView }: CardProps) {
             className="uppercase tracking-[0.15em] text-[0.65rem] font-bold"
             style={{ color: priorityColor, fontFamily: 'var(--font-roboto-mono)' }}
           >
-            {vacancy.priority}
+            {status}
           </span>
         </div>
 
@@ -96,7 +94,7 @@ function VacancyCard({ vacancy, index, inView }: CardProps) {
           className="text-[#8a8a8a] text-[0.75rem] leading-relaxed"
           style={{ marginTop: 'auto', marginBottom: '20px', fontFamily: 'var(--font-roboto-mono)' }}
         >
-          {vacancy.shortDescription || vacancy.description}
+          {vacancy.shortDescription}
         </p>
 
         {/* Кнопка заявки */}
@@ -209,9 +207,9 @@ function SectionHeader({ inView }: { inView: boolean }) {
 export default function Vacancies() {
   const sectionRef = useRef<HTMLElement>(null)
   const inView = useInView(sectionRef, { once: true, margin: '-10% 0px' })
-  const [activeFilter, setActiveFilter] = useState<string>('УСІ')
+  const [activeFilter, setActiveFilter] = useState<VacancyCategoryId | 'all'>('all')
 
-  const filteredVacancies = activeFilter === 'УСІ'
+  const filteredVacancies = activeFilter === 'all'
     ? VACANCIES
     : VACANCIES.filter(v => v.category === activeFilter)
 
@@ -220,69 +218,56 @@ export default function Vacancies() {
       ref={sectionRef}
       id="vacancies"
       aria-label="Відкриті позиції"
-      style={{
-        background: '#080808',
-        padding: 'clamp(80px, 10vw, 160px) clamp(20px, 5vw, 80px)',
-      }}
+      className={styles.section}
     >
       <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
-        {/* Header — shared between mobile and desktop */}
-        <SectionHeader inView={inView} />
+        <div className={styles.desktop}>
+          <SectionHeader inView={inView} />
+          <div className="w-full" style={{ marginTop: '48px' }}>
+            <div className="flex flex-wrap items-center" style={{ gap: '12px', marginBottom: '56px' }}>
+              {FILTER_TABS.map((tab) => {
+                const isActive = activeFilter === tab.value
 
-        {/* ═══════════════════════════════════════════════════════
-            DESKTOP: 4-Column Grid with Filters (md and above)
-        ═══════════════════════════════════════════════════════ */}
-        <div className="hidden lg:block w-full" style={{ marginTop: '48px' }}>
+                return (
+                  <button
+                    key={tab.value}
+                    type="button"
+                    aria-pressed={isActive}
+                    onClick={() => setActiveFilter(tab.value)}
+                    className={`rounded-lg border text-sm uppercase tracking-[0.15em] transition-all duration-300 ${isActive
+                        ? 'bg-[#ff5a00] border-[#ff5a00] text-black font-bold shadow-[0_0_15px_rgba(255,90,0,0.4)]'
+                        : 'bg-transparent border-white/20 text-[#8a8a8a] hover:border-[#ff5a00]/70 hover:text-white'
+                      }`}
+                    style={{ padding: '8px 24px', fontFamily: 'var(--font-roboto-mono)' }}
+                  >
+                    {tab.label}
+                  </button>
+                )
+              })}
+            </div>
 
-          {/* FILTER PANEL */}
-          <div className="flex flex-wrap items-center" style={{ gap: '12px', marginBottom: '56px' }}>
-            {FILTER_TABS.map((tab) => {
-              const isActive = activeFilter === tab.value
-
-              return (
-                <button
-                  key={tab.value}
-                  onClick={() => setActiveFilter(tab.value)}
-                  className={`rounded-lg border text-sm uppercase tracking-[0.15em] transition-all duration-300 ${isActive
-                      ? 'bg-[#ff5a00] border-[#ff5a00] text-black font-bold shadow-[0_0_15px_rgba(255,90,0,0.4)]'
-                      : 'bg-transparent border-white/20 text-[#8a8a8a] hover:border-[#ff5a00]/70 hover:text-white'
-                    }`}
-                  style={{ padding: '8px 24px', fontFamily: 'var(--font-roboto-mono)' }}
-                >
-                  {tab.label}
-                </button>
-              )
-            })}
-          </div>
-
-          {/* GRID */}
-          <div
-            className="vacancies-grid grid"
-            style={{
-              gridTemplateColumns: 'repeat(auto-fill, 270px)',
-              gridAutoRows: '345.17px',
-              gap: '20px',
-              justifyContent: 'start',
-            }}
-          >
-            {filteredVacancies.map((vacancy, i) => (
-              <VacancyCard
-                key={vacancy.id}
-                vacancy={vacancy}
-                index={i}
-                inView={inView}
-              />
-            ))}
+            <div
+              className="vacancies-grid grid"
+              style={{
+                gridTemplateColumns: 'repeat(auto-fill, 270px)',
+                gridAutoRows: '345.17px',
+                gap: '20px',
+                justifyContent: 'start',
+              }}
+            >
+              {filteredVacancies.map((vacancy, i) => (
+                <VacancyCard
+                  key={vacancy.id}
+                  vacancy={vacancy}
+                  index={i}
+                  inView={inView}
+                />
+              ))}
+            </div>
           </div>
         </div>
 
-        {/* ═══════════════════════════════════════════════════════
-            MOBILE: Animated accordion list (below md)
-            ═══════════════════════════════════════════════════════ */}
-        <div className="block lg:hidden">
-          <AnimatedList categories={VACANCY_CATEGORIES} />
-        </div>
-
+        <VacancyCatalog />
       </div>
     </section>
   )

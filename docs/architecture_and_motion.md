@@ -131,7 +131,7 @@ Component-specific CSS:
 - `.marquee-track`: 7s linear ticker loop.
 - `InfiniteMarquee` injects `marquee-img` keyframes for 40s image marquee.
 - `.hero-cta-btn`, `.header-join-btn`, `.vacancy-apply-btn`, `.smart-war-card` define hover glow and transform behavior.
-- `.AnimatedList.css` defines mobile nested accordion visuals.
+- `Vacancies.module.css` defines CSS scroll snapping and reduced-motion styles for the mobile and tablet vacancy carousel and details dialog.
 
 ## Performance Decisions
 

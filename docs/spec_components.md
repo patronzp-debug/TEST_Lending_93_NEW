@@ -111,27 +111,41 @@ Source of Truth generated from executable code only.
 
 `constants/vacancies.ts`
 
-- Source of vacancy data.
-- Exports flat `VACANCIES` and grouped `VACANCY_CATEGORIES`.
-- Current data set: 16 vacancies across 5 categories.
+- Edit vacancy titles, descriptions, categories, image paths and alt text in this file. Category counts and form options are derived from the same list.
+- Each vacancy can set a `status` and `requirements`. The default status is «ВІДКРИТО». Edit the shared «Що пропонуємо» entries in `VACANCY_BENEFITS`. The entries use the terms described in the site FAQ.
+- Category icon names map to the Lucide imports in `components/VacancyCatalog.tsx`.
 
 `components/Vacancies.tsx`
 
-- Uses `VACANCIES` for desktop grid and `VACANCY_CATEGORIES` for mobile accordion.
-- Desktop:
-  - Category filters in local state.
-  - Fixed-size vacancy cards.
-  - Card background image, priority label, short description and CTA.
-- Mobile/tablet:
-  - Delegates to `AnimatedList`.
+- The desktop grid starts at 1200 px and uses the shared vacancy data.
 
-`components/AnimatedList.tsx` and `components/AnimatedList.css`
+`components/VacancyCatalog.tsx` and `components/Vacancies.module.css`
 
-- Mobile nested accordion.
-- Level 1: vacancy categories.
-- Level 2: vacancies within the category.
-- Uses Framer Motion `AnimatePresence` for height/opacity transitions.
-- Apply buttons scroll to `#recruiting-form`.
+- The carousel shows one card with a preview of the next on mobile and two cards per page from 768 px. Category filters reset the carousel to its first page.
+- Expand the preview card to read the full description and requirements. The «Що пропонуємо» icons open a bottom sheet from the expanded card or the vacancy detail view.
+- The detail view keeps the full description collapsed on entry. Its application button closes the dialog, selects the vacancy in the existing form and scrolls to the form.
+
+### Vacancy images
+
+The 11 WebP files are under `public/images/vacancies`. Category icons are Lucide’s Cross, FileText, Laptop, Truck, Wrench and Soup. The «Усі» filter uses LayoutGrid.
+
+| WebP path | ImageGen scene prompt |
+| --- | --- |
+| `chaplaincy/chaplain.webp` | A middle-aged chaplain in a plain olive field jacket with a small simple wooden cross on a cord, listening thoughtfully to a seated adult seen softly out of focus at the left edge, in a simple quiet room. |
+| `administration/clerk.webp` | An adult woman in a plain olive work shirt organizing manila folders at a modest office desk, laptop closed, paperwork turned away from the camera. |
+| `it/it-specialist.webp` | An adult IT specialist wearing a dark olive overshirt at an ordinary office workstation, laptop and blurred monitors. Mid shot, engaged expression and a softly lit cheek. |
+| `it/it-technician.webp` | An adult IT technician in a charcoal and olive work jacket inspecting the components of a desktop PC on a static-safe workbench, with shelves softly out of focus. |
+| `transport/driver.webp` | An adult driver in a plain olive work jacket and cap, near the cab of an unmarked dark utility van parked inside a garage. His hands rest naturally at the door. |
+| `transport/driver-electrician.webp` | An adult automotive electrician in a dark olive work jacket checking the wiring of an ordinary utility vehicle with its hood open, in a simple service garage. |
+| `transport/fuel-driver.webp` | An adult driver in dark khaki workwear and gloves standing by the cab of an ordinary unmarked commercial tanker truck parked at a vehicle depot. |
+| `transport/senior-fuel-driver.webp` | An adult fleet driver in an olive work jacket holding a clipboard turned away from camera beside a parked commercial tanker truck in a depot, the cab visible behind them. |
+| `maintenance/mechanic.webp` | An adult mechanic in dark olive workwear maintaining a passenger vehicle at a garage service bay, working naturally at the side of the raised hood. |
+| `maintenance/workshop-supervisor.webp` | An adult workshop supervisor in charcoal workwear checking an ordinary automotive workbench with organized tools, other bays softly visible behind them. |
+| `services/cook.webp` | An adult kitchen cook in a dark olive apron working on food prep at the counter of a professional canteen kitchen, stainless-steel cookware visible nearby. |
+
+Each scene used this shared prompt in the built-in ImageGen tool.
+
+> Create one landscape 4:3 photorealistic editorial workplace photo. Muted black, olive and graphite, realistic skin, soft directional natural light, cinematic low-key shadows with a readable face. Compose the person in the center-right of the upper 75% so it can be cropped to a website card. Mid shot. Fictional people, everyday noncombat workplace. No weapons, military insignia, posed heroics, visible logos, readable writing, map, watermark, collage or UI.
 
 ## Smart War
 

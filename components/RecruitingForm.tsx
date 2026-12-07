@@ -6,6 +6,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Loader2, CheckCircle2, Send } from 'lucide-react'
 import { VACANCY_CATEGORIES, type VacancyCategory } from '../constants/vacancies'
+import { VACANCY_APPLICATION_EVENT } from '@/lib/vacancyApplication'
 import { submitToSheets } from '../app/actions/submitToSheets'
 import {
   recruitingFormSchema,
@@ -142,13 +143,15 @@ interface CinematicSelectProps {
 }
 
 function SelectOption({
-  opt, value, onChange, setOpen,
-}: { opt: string; value: string; onChange: (v: string) => void; setOpen: (b: boolean) => void }) {
+  opt, value, onSelect,
+}: { opt: string; value: string; onSelect: (v: string) => void }) {
   return (
     <li
       role="option"
       aria-selected={value === opt}
-      onClick={() => { onChange(opt); setOpen(false) }}
+      tabIndex={-1}
+      onClick={() => onSelect(opt)}
+      className="focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#ff5a00]"
       style={{
         padding: '10px 16px',
         cursor: 'pointer',
@@ -170,6 +173,8 @@ function SelectOption({
 function CinematicSelect({ id, value, onChange, groups, placeholder, hasError }: CinematicSelectProps) {
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
+  const triggerRef = useRef<HTMLButtonElement>(null)
+  const listRef = useRef<HTMLUListElement>(null)
 
   useEffect(() => {
     function handle(e: MouseEvent) {
@@ -179,9 +184,61 @@ function CinematicSelect({ id, value, onChange, groups, placeholder, hasError }:
     return () => document.removeEventListener('mousedown', handle)
   }, [])
 
+  useEffect(() => {
+    if (open) {
+      const list = listRef.current
+      const option = list?.querySelector<HTMLElement>('[aria-selected="true"]')
+        ?? list?.querySelector<HTMLElement>('[role="option"]')
+      option?.focus()
+    }
+  }, [open])
+
+  function closeSelect() {
+    setOpen(false)
+    triggerRef.current?.focus()
+  }
+
+  function handleKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
+    if (!open) {
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault()
+        setOpen(true)
+      }
+      return
+    }
+
+    if (event.key === 'Escape') {
+      event.preventDefault()
+      closeSelect()
+      return
+    }
+
+    const options = Array.from(listRef.current?.querySelectorAll<HTMLElement>('[role="option"]') ?? [])
+    const current = options.findIndex(option => option === event.target)
+    if (current >= 0 && (event.key === 'Enter' || event.key === ' ')) {
+      event.preventDefault()
+      options[current].click()
+    } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault()
+      const next = current + (event.key === 'ArrowDown' ? 1 : -1)
+      options[Math.max(0, Math.min(next, options.length - 1))]?.focus()
+    } else if (event.key === 'Home' || event.key === 'End') {
+      event.preventDefault()
+      options[event.key === 'Home' ? 0 : options.length - 1]?.focus()
+    }
+  }
+
   return (
-    <div ref={ref} className="relative w-full">
+    <div
+      ref={ref}
+      className="relative w-full"
+      onKeyDown={handleKeyDown}
+      onBlur={event => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false)
+      }}
+    >
       <button
+        ref={triggerRef}
         id={id}
         type="button"
         onClick={() => setOpen(o => !o)}
@@ -198,6 +255,7 @@ function CinematicSelect({ id, value, onChange, groups, placeholder, hasError }:
         }}
         aria-haspopup="listbox"
         aria-expanded={open}
+        aria-controls={open ? `${id}-options` : undefined}
       >
         <span>{value || placeholder}</span>
         <svg
@@ -211,7 +269,10 @@ function CinematicSelect({ id, value, onChange, groups, placeholder, hasError }:
       <AnimatePresence>
         {open && (
           <motion.ul
+            ref={listRef}
+            id={`${id}-options`}
             role="listbox"
+            aria-label="Бажані посади"
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0, transition: { duration: 0.18, ease: [0.16, 1, 0.3, 1] } }}
             exit={{ opacity: 0, y: -6, transition: { duration: 0.12 } }}
@@ -254,17 +315,15 @@ function CinematicSelect({ id, value, onChange, groups, placeholder, hasError }:
                       key={item.id}
                       opt={item.title}
                       value={value}
-                      onChange={onChange}
-                      setOpen={setOpen}
+                      onSelect={title => {
+                        onChange(title)
+                        closeSelect()
+                      }}
                     />
                   ))}
                 </ul>
               </li>
             ))}
-            <li role="presentation" aria-hidden="true">
-              <div style={{ height: '1px', background: '#1e1e1e', margin: '4px 0' }} />
-            </li>
-            <SelectOption opt="Інше" value={value} onChange={onChange} setOpen={setOpen} />
           </motion.ul>
         )}
       </AnimatePresence>
@@ -450,6 +509,7 @@ export default function RecruitingForm() {
     handleSubmit,
     control,
     reset,
+    setValue,
     formState: { errors },
   } = useForm<FormValues, unknown, FormData>({
     resolver: zodResolver(recruitingFormSchema),
@@ -470,10 +530,29 @@ export default function RecruitingForm() {
       const saved = localStorage.getItem(LS_KEY)
       if (saved) {
         const parsed = JSON.parse(saved) as Partial<FormValues>
-        reset(parsed)
+        const { position, ...rest } = parsed
+        reset({
+          ...rest,
+          position: recruitingFormSchema.shape.position.safeParse(position).success ? position : '',
+        })
       }
     } catch { /* ignore parse errors */ }
   }, [reset])
+
+  useEffect(() => {
+    const section = sectionRef.current
+    if (!section) return
+
+    function selectPosition(event: Event) {
+      const position = recruitingFormSchema.shape.position.safeParse((event as CustomEvent<string>).detail)
+      if (position.success) {
+        setValue('position', position.data, { shouldDirty: true, shouldValidate: true })
+      }
+    }
+
+    section.addEventListener(VACANCY_APPLICATION_EVENT, selectPosition)
+    return () => section.removeEventListener(VACANCY_APPLICATION_EVENT, selectPosition)
+  }, [setValue])
 
   /* ---- Persist to localStorage on change ---- */
   useEffect(() => {
@@ -519,6 +598,7 @@ export default function RecruitingForm() {
       ref={sectionRef}
       id="recruiting-form"
       aria-label="Форма рекрутингу"
+      tabIndex={-1}
       style={{
         background: '#080808',
         padding: 'clamp(80px, 10vw, 160px) clamp(20px, 5vw, 80px)',

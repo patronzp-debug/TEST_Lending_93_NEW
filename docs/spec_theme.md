@@ -97,7 +97,7 @@ Section grids:
 
 - About: `.about-grid`, `55fr 45fr` desktop, one column below `768px`, tighter two-column tablet layout.
 - Recruitment path: white section; desktop `lg:grid-cols-2` with sticky image panel and scrolling steps; mobile/tablet vertical timeline.
-- Vacancies: desktop grid uses `repeat(auto-fill, 270px)`, fixed card size `270px x 345.17px`, `20px` gap; mobile/tablet uses nested accordion `AnimatedList`.
+- Vacancies use a single-card carousel on mobile and show two cards per page on tablets from 768 px. The desktop grid starts at 1200 px and uses 270 × 345.17 px cards with 20 px gaps.
 - Smart War: 1 column mobile, 2 columns from `768px`, 4 columns from `1024px`.
 - Myths and Reality: `grid-cols-1 md:grid-cols-2`.
 - FAQ: `.faq-grid`, left heading column and right accordion, collapses to one column below `900px`.
