@@ -20,18 +20,21 @@ import styles from './Vacancies.module.css'
 
 const TABLET_QUERY = '(min-width: 768px)'
 const DESKTOP_QUERY = '(min-width: 1200px)'
-const CARD_SIZES = '(min-width: 768px) 44vw, 86vw'
+const CARD_SIZES = '(min-width: 1200px) 24vw, (min-width: 768px) 44vw, 86vw'
+const MOUSE_WHEEL_THRESHOLD = 50
+const MOUSE_WHEEL_COOLDOWN = 550
 const categoriesById = new Map(VACANCY_CATEGORIES.map(category => [category.id, category]))
 const categoryIcons = { Cross, FileText, Laptop, Soup, Truck, Wrench }
 const benefitIcons = { pay: Wallet, uniform: Shirt, training: BookOpen, team: UsersRound }
 
-function subscribeToTabletWidth(onChange: () => void) {
-  const query = window.matchMedia(TABLET_QUERY)
-  query.addEventListener('change', onChange)
-  return () => query.removeEventListener('change', onChange)
+function subscribeToResponsiveWidth(onChange: () => void) {
+  const queries = [TABLET_QUERY, DESKTOP_QUERY].map(query => window.matchMedia(query))
+  queries.forEach(query => query.addEventListener('change', onChange))
+  return () => queries.forEach(query => query.removeEventListener('change', onChange))
 }
 
 function getPageSize() {
+  if (window.matchMedia(DESKTOP_QUERY).matches) return 4
   return window.matchMedia(TABLET_QUERY).matches ? 2 : 1
 }
 
@@ -50,9 +53,9 @@ function CategoryLabel({ category }: { category: VacancyCategory }) {
   const Icon = categoryIcons[category.icon]
 
   return (
-    <p className={styles.categoryLabel}>
+    <p className={styles.categoryLabel} title={category.categoryName}>
       <Icon size={19} aria-hidden="true" />
-      {category.categoryName}
+      <span>{category.categoryName}</span>
     </p>
   )
 }
@@ -170,13 +173,7 @@ function useCompactDialog(isOpen: boolean, onClose: () => void) {
     if (!isOpen || !dialog) return
 
     if (!dialog.open) dialog.showModal()
-    const desktop = window.matchMedia(DESKTOP_QUERY)
-    const closeOnDesktop = () => {
-      if (desktop.matches) close()
-    }
-    desktop.addEventListener('change', closeOnDesktop)
-    return () => desktop.removeEventListener('change', closeOnDesktop)
-  }, [isOpen, close])
+  }, [isOpen])
 
   return { dialogRef, close }
 }
@@ -298,7 +295,8 @@ export default function VacancyCatalog() {
   const clearDetails = useCallback(() => setDetails(null), [])
   const clearBenefit = useCallback(() => setBenefit(null), [])
   const trackRef = useRef<HTMLOListElement>(null)
-  const pageSize = useSyncExternalStore(subscribeToTabletWidth, getPageSize, getServerPageSize)
+  const lastMouseWheelRef = useRef(0)
+  const pageSize = useSyncExternalStore(subscribeToResponsiveWidth, getPageSize, getServerPageSize)
 
   const vacancies = filter === 'all' ? VACANCIES : categoriesById.get(filter)?.items ?? []
   const page = Math.floor(currentIndex / pageSize)
@@ -356,6 +354,27 @@ export default function VacancyCatalog() {
         className={styles.track}
         aria-label="Список вакансій"
         tabIndex={0}
+        onWheel={event => {
+          if (!window.matchMedia(DESKTOP_QUERY).matches || event.deltaX !== 0) return
+
+          const isDiscreteMouseWheel = event.deltaMode !== 0
+            || (Math.abs(event.deltaY) >= MOUSE_WHEEL_THRESHOLD && Number.isInteger(event.deltaY))
+          if (!isDiscreteMouseWheel) return
+
+          const direction = event.deltaY > 0 ? 1 : -1
+          const nextPage = page + direction
+          if (nextPage < 0 || nextPage >= pageCount) return
+
+          const now = performance.now()
+          if (now - lastMouseWheelRef.current < MOUSE_WHEEL_COOLDOWN) {
+            event.preventDefault()
+            return
+          }
+
+          event.preventDefault()
+          lastMouseWheelRef.current = now
+          showPage(nextPage)
+        }}
         onScroll={event => {
           const track = event.currentTarget
           const firstCard = track.children.item(0) as HTMLElement | null

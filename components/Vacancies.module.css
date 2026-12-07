@@ -9,10 +9,6 @@
   }
 }
 
-.desktop {
-  display: none;
-}
-
 .compact {
   --gutter: clamp(16px, 4vw, 26px);
   --orange: rgb(var(--accent-rgb, 255, 90, 0));
@@ -231,6 +227,10 @@
 
 .categoryLabel svg {
   flex: none;
+}
+
+.categoryLabel > span {
+  min-width: 0;
 }
 
 .card h3,
@@ -730,12 +730,46 @@
     padding: clamp(80px, 10vw, 160px) clamp(20px, 5vw, 80px);
   }
 
-  .desktop {
-    display: block;
+  /* Desktop cards stay compact; full details remain available in the modal. */
+  .card .disclosure {
+    display: none;
   }
 
-  .compact {
-    display: none;
+  .card h3 {
+    font-size: clamp(19px, 1.7vw, 22px);
+    line-height: 1.04;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+    text-wrap: balance;
+  }
+
+  .categoryLabel {
+    min-width: 0;
+    overflow: hidden;
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  .categoryLabel > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .track {
+    --gap: clamp(16px, 1.6vw, 24px);
+    grid-auto-columns: calc((100% - (var(--gap) * 3)) / 4);
+    overflow-x: hidden;
+  }
+
+  .track > li {
+    scroll-snap-align: none;
+  }
+
+  .track > li:nth-child(4n + 1) {
+    scroll-snap-align: start;
   }
 }
 

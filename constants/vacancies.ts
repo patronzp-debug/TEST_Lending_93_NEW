@@ -113,7 +113,7 @@ export const VACANCIES: VacancyItem[] = [
       'Стресостійкість та вміння працювати в команді.',
       "Досвід роботи із засобами радіозв'язку буде перевагою.",
     ],
-    image: '/images/vacancies/it/radio-operator.jpg',
+    image: '/images/vacancies/it/radio-operator.webp',
     altText: 'Оператор-радіотелефоніст працює із засобами зв’язку',
   },
   {
@@ -131,7 +131,7 @@ export const VACANCIES: VacancyItem[] = [
       'Здатність приймати рішення в нестандартних ситуаціях.',
       'Досвід військової служби або роботи у сфері РЕБ буде перевагою.',
     ],
-    image: '/images/vacancies/it/senior-ew-operator.jpg',
+    image: '/images/vacancies/it/senior-ew-operator.webp',
     altText: 'Старший оператор РЕБ координує роботу біля технічного обладнання',
   },
   {
@@ -149,7 +149,7 @@ export const VACANCIES: VacancyItem[] = [
       'Готовність навчатися та опановувати нові технології.',
       'Досвід роботи з електронікою, радіотехнікою або засобами зв’язку буде перевагою.',
     ],
-    image: '/images/vacancies/it/ew-operator.jpg',
+    image: '/images/vacancies/it/ew-operator.webp',
     altText: 'Оператор РЕБ налаштовує засоби радіоелектронної боротьби',
   },
   {
@@ -239,7 +239,7 @@ export const VACANCIES: VacancyItem[] = [
       'Відповідальність, дисциплінованість та уважність.',
       'Досвід військової служби або роботи з автомобільним транспортом буде перевагою.',
     ],
-    image: '/images/vacancies/transport/senior-electronic-support-driver.jpg',
+    image: '/images/vacancies/transport/senior-electronic-support-driver.webp',
     altText: 'Старший водій перевіряє автомобіль електронної підтримки',
   },
   {
