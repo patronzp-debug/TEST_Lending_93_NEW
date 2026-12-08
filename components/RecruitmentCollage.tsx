@@ -8,19 +8,19 @@ type RecruitmentStep = {
 
 const VIDEOS: Record<number, { src: string; poster: string }> = {
   1: {
-    src: '/videos/bufer_videos/application.webm',
+    src: '/videos/recruitment_path/application.webm',
     poster: '/images/recruitment_path/collage/application.webp',
   },
   2: {
-    src: '/videos/bufer_videos/phone-call.webm',
+    src: '/videos/recruitment_path/phone-call.webm',
     poster: '/images/recruitment_path/collage/phone-call.webp',
   },
   4: {
-    src: '/videos/bufer_videos/training.webm',
+    src: '/videos/recruitment_path/training.webm',
     poster: '/images/recruitment_path/collage/training.webp',
   },
   5: {
-    src: '/videos/bufer_videos/team.webm',
+    src: '/videos/recruitment_path/team.webm',
     poster: '/images/recruitment_path/collage/team.webp',
   },
 }
