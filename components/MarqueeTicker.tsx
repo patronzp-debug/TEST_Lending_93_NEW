@@ -1,27 +1,26 @@
-/**
- * MarqueeTicker — безшовна бігуча стрічка (перевикористовуваний компонент)
- * Фон: #ff5a00 | Текст: #1a1a1a | Шрифт: Oswald, Bold, Uppercase
- *
- * @prop text — рядок, що прокручується. Дублюйте його кілька разів для
- *              заповнення ширини екрана; компонент автоматично додає другу
- *              копію для безшовного циклу.
- */
-
 interface MarqueeTickerProps {
   text: string
+  variant?: 'solid' | 'glow'
 }
 
-export default function MarqueeTicker({ text }: MarqueeTickerProps) {
+export default function MarqueeTicker({ text, variant = 'solid' }: MarqueeTickerProps) {
+  const label = text.trim().replace(/\s*✦$/, '')
+  const phrases = label.split(/\s*✦\s*/)
+
   return (
-    <div
-      aria-hidden="true"
-      className="marquee-ticker overflow-hidden w-full"
-      style={{ backgroundColor: '#ff5a00', padding: '14px 0' }}
-    >
-      {/* Два однакові рядки — для безшовного циклу (translateX -50%) */}
-      <div className="marquee-track flex whitespace-nowrap will-change-transform">
-        <span className="marquee-item">{text}</span>
-        <span className="marquee-item" aria-hidden="true">{text}</span>
+    <div className={`marquee-ticker marquee-ticker--${variant}`}>
+      <p className="sr-only">{label}</p>
+      <div className="marquee-track" aria-hidden="true">
+        {[0, 1].map((copy) => (
+          <div className="marquee-item" key={copy}>
+            {phrases.map((phrase, index) => (
+              <span className="marquee-phrase" key={index}>
+                {phrase}
+                <span className="marquee-separator">✦</span>
+              </span>
+            ))}
+          </div>
+        ))}
       </div>
     </div>
   )

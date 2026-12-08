@@ -38,7 +38,7 @@ const structuredData = [
     description:
       'Офіційний рекрутинговий портал 93 батальйону ЗСУ, 93 окремого батальйону радіоелектронної боротьби.',
     email: 'army93optb@gmail.com',
-    telephone: '+380950281894',
+    telephone: '+380669754453',
     sameAs: ['https://t.me/rekruting_93optb'],
   },
 ]
@@ -54,10 +54,16 @@ export default function Home() {
       />
       <main className="relative bg-[#080808] overflow-x-clip">
         <Hero />
-        <MarqueeTicker text="ТВОЯ ЗБРОЯ ЧЕКАЄ ⋆ 93 ОБРЕБ ⋆ ЗАХИЩАЙ СВОЄ ⋆ 93 ОБРЕБ ⋆ ТВОЯ ЗБРОЯ ЧЕКАЄ ⋆ 93 ОБРЕБ ⋆ ЗАХИЩАЙ СВОЄ ⋆ 93 ОБРЕБ ⋆ " />
+        <MarqueeTicker
+          variant="glow"
+          text="93 ОБРЕБ ✦ ЗАХИЩАЙ СВОЄ ✦ ТВОЯ ЗБРОЯ — ТВОЇ ЗНАННЯ ✦ ДОЛУЧАЙСЯ ДО КОМАНДИ ✦ 93 ОБРЕБ ✦ ЗАХИЩАЙ СВОЄ"
+        />
         <About />
         <RecruitmentPath />
-        <MarqueeTicker text="ДОЛУЧАЙСЯ ДО 93 ОБРЕБ ✦ ОБИРАЙ СВОЮ СПЕЦІАЛЬНІСТЬ ✦ СТАВАЙ ДО ЛАВ НАЙКРАЩИХ ✦ ДОЛУЧАЙСЯ ДО 93 ОБРЕБ ✦ ОБИРАЙ СВОЮ СПЕЦІАЛЬНІСТЬ ✦ СТАВАЙ ДО ЛАВ НАЙКРАЩИХ ✦ " />
+        <MarqueeTicker
+          variant="glow"
+          text="ДОЛУЧАЙСЯ ДО 93 ОБРЕБ ✦ ОБИРАЙ СВОЮ СПЕЦІАЛЬНІСТЬ ✦ СТАВАЙ ДО ЛАВ НАЙКРАЩИХ ✦ ДОЛУЧАЙСЯ ДО 93 ОБРЕБ ✦ ОБИРАЙ СВОЮ СПЕЦІАЛЬНІСТЬ ✦ СТАВАЙ ДО ЛАВ НАЙКРАЩИХ ✦ "
+        />
         <Vacancies />
         <InformationSupport />
         <SmartWar />
