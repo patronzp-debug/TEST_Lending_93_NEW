@@ -1,4 +1,3 @@
-import Image from 'next/image'
 import styles from './RecruitmentCollage.module.css'
 
 type RecruitmentStep = {
@@ -7,22 +6,22 @@ type RecruitmentStep = {
   readonly description: string
 }
 
-const PHOTOS: Record<number, { src: string; alt: string }> = {
+const VIDEOS: Record<number, { src: string; poster: string }> = {
   1: {
-    src: '/images/recruitment_path/collage/application.webp',
-    alt: 'Руки з телефоном біля вікна за дерев’яним столом',
+    src: '/videos/bufer_videos/application.webm',
+    poster: '/images/recruitment_path/collage/application.webp',
   },
   2: {
-    src: '/images/recruitment_path/collage/phone-call.webp',
-    alt: 'Жінка розмовляє телефоном біля вікна',
+    src: '/videos/bufer_videos/phone-call.webm',
+    poster: '/images/recruitment_path/collage/phone-call.webp',
   },
   4: {
-    src: '/images/recruitment_path/collage/training.webp',
-    alt: 'Навчальний клас із зошитом на столі в сонячному світлі',
+    src: '/videos/bufer_videos/training.webm',
+    poster: '/images/recruitment_path/collage/training.webp',
   },
   5: {
-    src: '/images/recruitment_path/collage/team.webp',
-    alt: 'Ілюстративний кадр: військовослужбовці спілкуються після навчання',
+    src: '/videos/bufer_videos/team.webm',
+    poster: '/images/recruitment_path/collage/team.webp',
   },
 }
 
@@ -60,27 +59,30 @@ export default function RecruitmentCollage({
 
       <ol className={styles.steps} aria-label="П’ять кроків до початку служби">
         {steps.map((step) => {
-          const photo = PHOTOS[step.index]
+          const video = VIDEOS[step.index]
           const isFeature = step.index === 2 || step.index === 5
           const layout = isFeature
             ? styles.featureStep
-            : photo
+            : video
               ? styles.splitStep
               : styles.typeStep
 
           return (
             <li key={step.index} className={`${styles.step} ${layout}`}>
-              {photo && (
+              {video && (
                 <div className={styles.photo}>
-                  <Image
-                    src={photo.src}
-                    alt={photo.alt}
-                    fill
-                    sizes={isFeature
-                      ? '(min-width: 1440px) 1280px, 100vw'
-                      : '(max-width: 640px) 100vw, (max-width: 1023px) 50vw, (min-width: 1440px) 640px, 45vw'}
-                    className={styles.image}
-                  />
+                  <video
+                    className={`${styles.image} ${styles.video}`}
+                    aria-hidden="true"
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    poster={video.poster}
+                  >
+                    <source src={video.src} type="video/webm" />
+                  </video>
                 </div>
               )}
               <StepCopy step={step} />
