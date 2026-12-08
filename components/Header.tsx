@@ -2,9 +2,10 @@
 
 import { useState, useEffect, type CSSProperties } from 'react'
 import Image from 'next/image'
-import { motion, AnimatePresence, LayoutGroup } from 'framer-motion'
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { useIntro } from '@/components/providers/IntroContext'
 import { BriefcaseBusiness, Cpu, Menu, MessageCircleQuestionMark, Shield, X } from 'lucide-react'
+import styles from './Header.module.css'
 
 /* ============================================================
    NAV LINKS
@@ -18,6 +19,8 @@ const NAV_LINKS = [
 ]
 
 const BRAND_WORDS = ['ОКРЕМИЙ БАТАЛЬЙОН', 'РАДІОЕЛЕКТРОННОЇ', 'БОРОТЬБИ'] as const
+const INTRO_ARTWORK = '/images/intro-splash.webp'
+const INTRO_EASE = [0.16, 1, 0.3, 1] as const
 const MOBILE_JOIN_LABEL = 'Приєднатися'
 
 const mobilePanelStyle: CSSProperties = {
@@ -76,12 +79,33 @@ function renderMobileJoinLabel() {
   ))
 }
 
+function BrandMark() {
+  return (
+    <>
+      <div>
+        <Image
+          src="/logos/93_optb/Logo_section_hero.webp"
+          alt="93 ОБРЕБ Логотип"
+          width={44}
+          height={44}
+          className={styles.brandShield}
+        />
+      </div>
+      <span className={styles.brandNumber}>93</span>
+      <div className={styles.brandName}>
+        {BRAND_WORDS.map((word) => <span key={word}>{word}</span>)}
+      </div>
+    </>
+  )
+}
+
 /* ============================================================
    HEADER COMPONENT
    ============================================================ */
 
 export default function Header() {
   const { isIntro, finishIntro } = useIntro()
+  const reduceMotion = useReducedMotion()
   const [mobileOpen, setMobileOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 
@@ -132,91 +156,33 @@ export default function Header() {
   }, [finishIntro])
 
   return (
-    <LayoutGroup id="cinematic-brand">
-      {/* ---- CINEMATIC SPLASH OVERLAY ---- */}
-      {/* During intro, show full-screen centered logo/title */}
+    <>
       <AnimatePresence>
         {isIntro && (
           <motion.div
             key="splash"
-            className="fixed inset-0 z-[9998] flex items-center justify-center pointer-events-none"
-            initial={{ opacity: 1 }}
+            className={styles.splash}
+            style={{ '--splash-artwork': `url(${INTRO_ARTWORK})` } as CSSProperties}
+            initial={false}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: reduceMotion ? 0 : 0.6, ease: INTRO_EASE }}
           >
-            {/* Semi-transparent blurred overlay — hero video shows through */}
-            <motion.div
-              className="absolute inset-0 bg-[#080808]/95 will-change-transform"
-              initial={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-            />
-
-            {/* ---- SINGLE RESPONSIVE BRAND BLOCK ---- */}
-            {/*
-              flex-wrap: на мобільному текст (w-full) переноситься на новий рядок.
-              На desktop (md:) текст w-auto → всі в один рядок.
-              Один DOM-вузол = один layoutId = no Framer Motion conflicts.
-            */}
-            <motion.div
-              layoutId="brand"
-              className="relative z-10 flex flex-row flex-wrap items-center justify-center gap-x-5 gap-y-4 px-8 md:flex-nowrap md:justify-start md:gap-x-6 md:px-0"
-              style={{ originX: 0.5, originY: 0.5 }}
-            >
-              {/* Logo */}
-              <motion.div
-                layoutId="brand-logo"
-                style={{ originX: 0.5, originY: 0.5 }}
-              >
-                <Image
-                  src="/logos/93_optb/Logo_section_hero.webp"
-                  alt="93 ОБРЕБ Логотип"
-                  width={140}
-                  height={140}
-                  priority
-                  className="object-contain"
-                  style={{
-                    filter: 'drop-shadow(0 0 40px rgba(255,90,0,0.45))',
-                    width: 'clamp(90px, 14vw, 140px)',
-                    height: 'auto',
-                  }}
-                />
-              </motion.div>
-
-              {/* Large "93" numeral — визуально висотою щита */}
-              <motion.span
-                layoutId="brand-number"
-                className="font-bold text-white leading-none select-none"
-                style={{
-                  fontFamily: 'var(--font-oswald)',
-                  fontSize: 'clamp(5.5rem, 14vw, 10rem)',
-                  lineHeight: 1,
-                  textShadow: '0 0 60px rgba(255,255,255,0.12)',
-                }}
-              >
-                93
-              </motion.span>
-
-              {/* Text block — w-full на mobile → новий рядок; w-auto на md → inline */}
-              <motion.div
-                layoutId="brand-text"
-                className="flex flex-col items-center leading-snug w-full md:w-auto md:items-start"
-              >
-                {BRAND_WORDS.map((word) => (
-                  <span
-                    key={word}
-                    className="block font-bold uppercase tracking-[0.2em] text-[#ececec]"
-                    style={{
-                      fontFamily: 'var(--font-oswald)',
-                      fontSize: 'clamp(0.9rem, 2.2vw, 1.4rem)',
-                      textShadow: '0 2px 20px rgba(0,0,0,0.8)',
-                    }}
-                  >
-                    {word}
-                  </span>
-                ))}
-              </motion.div>
-            </motion.div>
+            <div className={styles.artwork}>
+              <Image
+                src={INTRO_ARTWORK}
+                alt="93 окремий батальйон радіоелектронної боротьби"
+                width={1672}
+                height={941}
+                className={styles.artworkImage}
+                loading="eager"
+                fetchPriority="high"
+                unoptimized
+                onError={finishIntro}
+              />
+            </div>
+            <div className={styles.portraitTitle} aria-hidden="true">
+              {BRAND_WORDS.map((word) => <span key={word}>{word}</span>)}
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
@@ -238,51 +204,16 @@ export default function Header() {
         }}
       >
         <div className="flex items-center justify-between min-h-[60px]">
-          {/* ---- BRAND (animates from center to here) ---- */}
+          {/* ---- BRAND ---- */}
           {!isIntro && (
             <motion.div
-              layoutId="brand"
               className="flex items-center gap-2 cursor-pointer"
-              style={{ originX: 0, originY: 0.5 }}
+              initial={reduceMotion ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, ease: INTRO_EASE }}
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             >
-              <motion.div layoutId="brand-logo" style={{ originX: 0.5, originY: 0.5 }}>
-                <Image
-                  src="/logos/93_optb/Logo_section_hero.webp"
-                  alt="93 ОБРЕБ Логотип"
-                  width={44}
-                  height={44}
-                  className="object-contain"
-                  style={{
-                    height: 'auto',
-                    filter: 'drop-shadow(0 0 8px rgba(255,90,0,0.35))',
-                  }}
-                />
-              </motion.div>
-
-              <motion.span
-                layoutId="brand-number"
-                className="font-bold text-white leading-none select-none"
-                style={{
-                  fontFamily: 'var(--font-oswald)',
-                  fontSize: '2rem',
-                  lineHeight: 1,
-                }}
-              >
-                93
-              </motion.span>
-
-              <motion.div layoutId="brand-text" className="flex flex-col leading-tight ml-1">
-                {BRAND_WORDS.map(word => (
-                  <span
-                    key={word}
-                    className="text-[0.6rem] font-semibold tracking-[0.14em] text-[#ececec] uppercase"
-                    style={{ fontFamily: 'var(--font-oswald)' }}
-                  >
-                    {word}
-                  </span>
-                ))}
-              </motion.div>
+              <BrandMark />
             </motion.div>
           )}
 
@@ -400,35 +331,7 @@ export default function Header() {
                     window.scrollTo({ top: 0, behavior: 'smooth' })
                   }}
                 >
-                  <Image
-                    src="/logos/93_optb/Logo_section_hero.webp"
-                    alt="93 ОБРЕБ Логотип"
-                    width={44}
-                    height={44}
-                    className="object-contain"
-                    style={{ filter: 'drop-shadow(0 0 8px rgba(255,90,0,0.35))' }}
-                  />
-                  <span
-                    className="font-bold text-white leading-none select-none"
-                    style={{
-                      fontFamily: 'var(--font-oswald)',
-                      fontSize: '2rem',
-                      lineHeight: 1,
-                    }}
-                  >
-                    93
-                  </span>
-                  <div className="flex flex-col leading-tight ml-1">
-                    {BRAND_WORDS.map(word => (
-                      <span
-                        key={word}
-                        className="text-[0.6rem] font-semibold tracking-[0.14em] text-[#ececec] uppercase"
-                        style={{ fontFamily: 'var(--font-oswald)' }}
-                      >
-                        {word}
-                      </span>
-                    ))}
-                  </div>
+                  <BrandMark />
                 </div>
 
                 <button
@@ -512,6 +415,6 @@ export default function Header() {
           )}
         </AnimatePresence>
       </header>
-    </LayoutGroup>
+    </>
   )
 }

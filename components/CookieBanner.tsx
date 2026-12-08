@@ -1,42 +1,107 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { Cookie, X } from 'lucide-react'
+import { useIntro } from '@/components/providers/IntroContext'
+import { COOKIE_CONSENT_KEY, OPEN_COOKIE_SETTINGS, readCookieConsent, saveCookieConsent, type CookieConsent } from '@/lib/cookieConsent'
+import { setAnalyticsAllowed } from '@/lib/googleAnalytics'
+import styles from './CookieBanner.module.css'
 
 export default function CookieBanner() {
-  const [isVisible, setIsVisible] = useState(false)
+  const { isIntro } = useIntro()
+  const [consent, setConsent] = useState<CookieConsent | null>()
+  const [allowAnalytics, setAllowAnalytics] = useState(false)
+  const dialog = useRef<HTMLDialogElement>(null)
 
   useEffect(() => {
-    const frame = window.requestAnimationFrame(() => {
-      setIsVisible(localStorage.getItem('cookieConsent') !== 'true')
-    })
+    function syncConsent() {
+      const saved = readCookieConsent()
+      setAnalyticsAllowed(saved === 'all')
+      setConsent(saved)
+    }
 
-    return () => window.cancelAnimationFrame(frame)
+    function handleStorage(event: StorageEvent) {
+      if (event.key === COOKIE_CONSENT_KEY || event.key === null) syncConsent()
+    }
+
+    const frame = window.requestAnimationFrame(syncConsent)
+    window.addEventListener('storage', handleStorage)
+    return () => {
+      window.cancelAnimationFrame(frame)
+      window.removeEventListener('storage', handleStorage)
+    }
   }, [])
 
-  const acceptCookies = () => {
-    localStorage.setItem('cookieConsent', 'true')
-    setIsVisible(false)
-  }
+  const openSettings = useCallback(() => {
+    setAllowAnalytics(consent === 'all')
+    dialog.current?.showModal()
+  }, [consent])
 
-  if (!isVisible) {
-    return null
+  useEffect(() => {
+    window.addEventListener(OPEN_COOKIE_SETTINGS, openSettings)
+    return () => window.removeEventListener(OPEN_COOKIE_SETTINGS, openSettings)
+  }, [openSettings])
+
+  function choose(choice: CookieConsent) {
+    setAnalyticsAllowed(choice === 'all')
+    saveCookieConsent(choice)
+    setConsent(choice)
+    dialog.current?.close()
   }
 
   return (
-    <div className="fixed bottom-4 left-1/2 z-50 w-[calc(100%-2rem)] max-w-4xl -translate-x-1/2 rounded-lg border border-white/10 bg-[#090909]/92 px-4 py-3 shadow-[0_16px_50px_rgba(0,0,0,0.5)] backdrop-blur-md md:bottom-6 md:px-5">
-      <div className="flex w-full flex-col items-center justify-between gap-3 text-center md:flex-row md:gap-5 md:text-left">
-        <p className="max-w-2xl text-sm font-normal leading-[1.55] tracking-normal text-zinc-300 [font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe_UI',sans-serif] md:text-[0.95rem]">
-          Цей сайт використовує файли cookie для аналітики та покращення
-          роботи. Залишаючись на сайті, ви погоджуєтесь з їх використанням.
-        </p>
-        <button
-          type="button"
-          onClick={acceptCookies}
-          className="min-h-11 min-w-32 shrink-0 rounded-md border border-[#ff7a1a]/45 bg-[linear-gradient(135deg,#ff5a00_0%,#e84800_100%)] px-5 text-[0.74rem] font-bold uppercase tracking-[0.1em] text-white shadow-[0_0_22px_rgba(255,90,0,0.22),0_8px_22px_rgba(0,0,0,0.42)] transition duration-200 [font-family:var(--font-roboto-mono)] hover:-translate-y-0.5 hover:shadow-[0_0_28px_rgba(255,90,0,0.32),0_10px_26px_rgba(0,0,0,0.48)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7a1a] focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950"
-        >
-          ЗРОЗУМІЛО
-        </button>
-      </div>
-    </div>
+    <>
+      {!isIntro && consent === null && (
+        <section id="cookie-banner" className={`${styles.panel} ${styles.banner}`} aria-labelledby="cookie-banner-title">
+          <div className={styles.emblem}>
+            <Cookie aria-hidden="true" strokeWidth={1.65} />
+          </div>
+          <h2 id="cookie-banner-title" className={styles.title}>Ми використовуємо cookie</h2>
+          <p className={styles.description}>Для аналітики відвідувань і покращення роботи сайту.</p>
+          <div className={styles.actions}>
+            <button type="button" className={styles.primary} onClick={() => choose('all')}>
+              Прийняти все
+            </button>
+            <button type="button" className={styles.secondary} aria-haspopup="dialog" onClick={openSettings}>
+              Налаштувати
+            </button>
+            <button type="button" className={styles.essential} onClick={() => choose('necessary')}>
+              Лише необхідні
+            </button>
+          </div>
+        </section>
+      )}
+
+      <dialog ref={dialog} className={`${styles.panel} ${styles.settings}`} aria-labelledby="cookie-settings-title" data-lenis-prevent>
+        <form onSubmit={(event) => {
+          event.preventDefault()
+          choose(allowAnalytics ? 'all' : 'necessary')
+        }}>
+          <div className={styles.settingsHeader}>
+            <h2 id="cookie-settings-title" className={styles.title}>Налаштування cookie</h2>
+            <button type="button" className={styles.close} aria-label="Закрити налаштування cookie" onClick={() => dialog.current?.close()}>
+              <X size={20} aria-hidden="true" />
+            </button>
+          </div>
+
+          <div className={styles.preference}>
+            <div>
+              <strong>Необхідні</strong>
+              <p className={styles.description}>Зберігають ваш вибір і підтримують роботу сайту.</p>
+            </div>
+            <small>Завжди активні</small>
+          </div>
+          <label className={styles.preference}>
+            <span>
+              <strong>Аналітичні</strong>
+              <small className={styles.description}>Дозволяють вимірювати відвідуваність за допомогою Google Analytics.</small>
+            </span>
+            <input type="checkbox" checked={allowAnalytics} onChange={(event) => setAllowAnalytics(event.target.checked)} />
+          </label>
+
+          <button type="submit" className={styles.primary}>Зберегти вибір</button>
+        </form>
+      </dialog>
+    </>
   )
 }

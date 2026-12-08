@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion'
 import Image from 'next/image'
+import { OPEN_COOKIE_SETTINGS } from '@/lib/cookieConsent'
 
 /* ============================================================
    FOOTER — мінімалістичний, кінематографічний
@@ -179,6 +180,14 @@ export default function Footer() {
           }}>
             © {YEAR} · 93 ОБРЕБ · Всі права захищені
           </p>
+          <button
+            type="button"
+            className="cursor-pointer text-[0.68rem] text-[#b3b3b3] underline underline-offset-4 hover:text-white focus-visible:text-white"
+            aria-haspopup="dialog"
+            onClick={() => window.dispatchEvent(new Event(OPEN_COOKIE_SETTINGS))}
+          >
+            Налаштування cookie
+          </button>
           <p style={{
             fontFamily: 'var(--font-roboto-mono)',
             fontSize: '0.68rem',

@@ -64,11 +64,11 @@ function VacancyStatus({ status = 'ВІДКРИТО' }: { status: VacancyItem['s
   return <span className={styles.status} data-status={status}>{status}</span>
 }
 
-function ExpandableDescription({ text, children }: { text: string; children?: ReactNode }) {
+function ExpandableCardDescription({ text, children }: { text: string; children: ReactNode }) {
   return (
-    <details className={styles.disclosure} name={children ? 'vacancy-card-description' : undefined}>
-      <summary>
-        <span className={styles.expandLabel}>{children ? 'Розгорнути опис і вимоги' : 'Розгорнути опис'}</span>
+    <details className={styles.disclosure} name="vacancy-card-description">
+      <summary className={styles.disclosureTrigger}>
+        <span className={styles.expandLabel}>Розгорнути опис і вимоги</span>
         <span className={styles.collapseLabel}>Згорнути</span>
         <ChevronDown size={17} aria-hidden="true" />
       </summary>
@@ -114,7 +114,10 @@ function VacancyBenefits({ onSelect, heading: Heading }: {
               key={benefit.id}
               aria-haspopup="dialog"
               aria-label={benefit.title}
-              onClick={() => onSelect(benefit)}
+              onClick={event => {
+                event.currentTarget.focus({ preventScroll: true })
+                onSelect(benefit)
+              }}
             >
               <Icon size={23} aria-hidden="true" />
               {benefit.label}
@@ -142,16 +145,20 @@ function CatalogCard({ vacancy, category, onOpen, onBenefit }: {
         <CategoryLabel category={category} />
         <h3 id={`vacancy-${vacancy.slug}`}>{vacancy.title}</h3>
         <p className={styles.description}>{vacancy.shortDescription}</p>
-        <ExpandableDescription text={vacancy.fullDescription}>
+        <ExpandableCardDescription text={vacancy.fullDescription}>
           <VacancyRequirements requirements={vacancy.requirements} heading="h4" />
           <VacancyBenefits onSelect={onBenefit} heading="h4" />
-        </ExpandableDescription>
+        </ExpandableCardDescription>
         <button
           type="button"
           className={styles.cta}
           aria-haspopup="dialog"
           aria-label={`Дізнатися більше про вакансію «${vacancy.title}»`}
-          onClick={() => onOpen(vacancy)}
+          onClick={event => {
+            // Safari does not focus buttons on click, so give the dialog a return target.
+            event.currentTarget.focus({ preventScroll: true })
+            onOpen(vacancy)
+          }}
         >
           Дізнатися більше <ArrowRight size={19} aria-hidden="true" />
         </button>
@@ -223,6 +230,7 @@ function VacancyDetails({ vacancy, onClose, onBenefit }: {
   onBenefit: (benefit: VacancyBenefit) => void
 }) {
   const { dialogRef, close } = useCompactDialog(!!vacancy, onClose)
+  const [descriptionExpanded, setDescriptionExpanded] = useState(false)
   const category = vacancy && categoriesById.get(vacancy.category)
 
   return (
@@ -263,7 +271,25 @@ function VacancyDetails({ vacancy, onClose, onBenefit }: {
               <section className={styles.detailSection}>
                 <h3><ClipboardList size={22} aria-hidden="true" /> Опис вакансії</h3>
                 <p className={styles.description}>{vacancy.shortDescription}</p>
-                <ExpandableDescription text={vacancy.fullDescription} />
+                <div className={styles.disclosure}>
+                  <button
+                    type="button"
+                    className={styles.disclosureTrigger}
+                    aria-expanded={descriptionExpanded}
+                    aria-controls="vacancy-detail-description"
+                    onClick={() => setDescriptionExpanded(expanded => !expanded)}
+                  >
+                    <span>{descriptionExpanded ? 'Згорнути' : 'Розгорнути опис'}</span>
+                    <ChevronDown size={17} aria-hidden="true" />
+                  </button>
+                  <div
+                    id="vacancy-detail-description"
+                    className={styles.expandedDescription}
+                    hidden={!descriptionExpanded}
+                  >
+                    <p className={styles.description}>{vacancy.fullDescription}</p>
+                  </div>
+                </div>
               </section>
               <VacancyRequirements requirements={vacancy.requirements} heading="h3" />
               <VacancyBenefits onSelect={onBenefit} heading="h3" />
@@ -379,20 +405,24 @@ export default function VacancyCatalog() {
           const track = event.currentTarget
           const firstCard = track.children.item(0) as HTMLElement | null
           const secondCard = track.children.item(1) as HTMLElement | null
-          if (firstCard && secondCard) {
-            const step = secondCard.offsetLeft - firstCard.offsetLeft
-            if (step > 0) {
-              const index = Math.min(vacancies.length - 1, Math.max(0, Math.round(track.scrollLeft / step)))
-              setCurrentIndex(index)
+          if (!firstCard || !secondCard) return
 
-              const expanded = track.querySelector<HTMLDetailsElement>('details[open]')
-              if (expanded) {
-                const pageStart = Math.floor(index / pageSize) * pageSize
-                const activeCards = Array.from(track.children).slice(pageStart, pageStart + pageSize)
-                if (!activeCards.some(card => card.contains(expanded))) expanded.open = false
-              }
-            }
-          }
+          const step = secondCard.offsetLeft - firstCard.offsetLeft
+          if (step <= 0) return
+
+          const index = Math.min(vacancies.length - 1, Math.max(0, Math.round(track.scrollLeft / step)))
+          if (index === currentIndex) return
+
+          setCurrentIndex(index)
+          const nextPage = Math.floor(index / pageSize)
+          if (nextPage === page) return
+
+          const expanded = track.querySelector<HTMLDetailsElement>('details[open]')
+          if (!expanded) return
+
+          const pageStart = nextPage * pageSize
+          const activeCards = Array.from(track.children).slice(pageStart, pageStart + pageSize)
+          if (!activeCards.some(card => card.contains(expanded))) expanded.open = false
         }}
         onKeyDown={event => {
           if (event.target !== event.currentTarget) return

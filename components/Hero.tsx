@@ -8,6 +8,7 @@ import type { ScrollTrigger as STType } from 'gsap/ScrollTrigger'
 import { useIntro } from '@/components/providers/IntroContext'
 
 import type { Variants } from 'framer-motion'
+import styles from './Hero.module.css'
 
 /* ============================================================
    ANIMATION VARIANTS
@@ -18,15 +19,6 @@ const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1]
 
 const fromLeft: Variants = {
   hidden: { x: '-100%', opacity: 0 },
-  visible: {
-    x: '0%',
-    opacity: 1,
-    transition: { duration: 0.65, ease: EASE },
-  },
-}
-
-const fromRight: Variants = {
-  hidden: { x: '100%', opacity: 0 },
   visible: {
     x: '0%',
     opacity: 1,
@@ -53,6 +45,45 @@ const fromBottom: Variants = {
 }
 
 const CTA_LABEL = 'ПРИЄДНАТИСЬ'
+
+const POSTER = { src: '/images/hero-poster-lettering.webp', width: 1298, height: 488 }
+
+// The desktop slices meet at the gaps between the poster’s text rows.
+const EYEBROW = { left: 0, top: 0, width: POSTER.width, height: 87 }
+const HEADLINE = { left: 0, top: 87, width: POSTER.width, height: 322 }
+const TAGLINE = { left: 0, top: 409, width: POSTER.width, height: 79 }
+const MOBILE_TAGLINE_FIRST = { left: 50, top: 425, width: 838, height: 62 }
+const MOBILE_TAGLINE_SECOND = { left: 890, top: 425, width: 348, height: 62 }
+
+type PosterCrop = typeof HEADLINE
+
+function PosterSlice({ crop, width = '100%', highPriority, filter }: {
+  crop: PosterCrop
+  width?: string
+  highPriority?: boolean
+  filter?: CSSProperties['filter']
+}) {
+  return (
+    <span className={styles.slice} style={{ width, aspectRatio: `${crop.width} / ${crop.height}` }} aria-hidden="true">
+      <Image
+        src={POSTER.src}
+        alt=""
+        width={POSTER.width}
+        height={POSTER.height}
+        className={styles.artwork}
+        unoptimized
+        loading="eager"
+        fetchPriority={highPriority ? 'high' : undefined}
+        style={{
+          width: `${100 * POSTER.width / crop.width}%`,
+          left: `${-100 * crop.left / crop.width}%`,
+          top: `${-100 * crop.top / crop.height}%`,
+          filter,
+        }}
+      />
+    </span>
+  )
+}
 
 function AnimatedJoinButton({ onClick }: { onClick: () => void }) {
   const renderChars = (label: string) =>
@@ -258,51 +289,60 @@ export default function Hero() {
         style={{ willChange: 'filter, transform, opacity', paddingBottom: '96px' }}
       >
 
-        <motion.p
-          variants={fromTop}
-          initial="hidden"
-          animate={textVisible ? 'visible' : 'hidden'}
-          className="mb-5 flex items-center gap-3 text-[clamp(0.8rem,2.4vw,1.7rem)] font-medium uppercase tracking-[0.15em] text-[#B8B4AE]"
-          style={{ fontFamily: 'var(--font-oswald)', fontWeight: 600 }}
-        >
-          <span className="h-[2px] w-10 bg-[#EF762B] md:w-16" aria-hidden="true" />
-          93 окремий батальйон
-          <span className="h-[2px] w-10 bg-[#EF762B] md:w-16" aria-hidden="true" />
-        </motion.p>
-
-        <div className="flex w-full justify-center overflow-hidden px-2">
-          <motion.h1
-            variants={fromLeft}
-            initial="hidden"
-            animate={textVisible ? 'visible' : 'hidden'}
-            className="hero-line-1 max-w-[1100px] text-[clamp(1.7rem,6.1vw,5.1rem)] font-bold uppercase leading-[1.05] text-[#ACA79F]"
-            style={{
-              fontFamily: 'var(--font-oswald)',
-              fontWeight: 700,
-              letterSpacing: '0.01em',
-              textShadow: '0 2px 8px rgba(0,0,0,0.55)',
-            }}
-          >
-            Радіоелектронної<br className="hidden sm:block" /> боротьби
-          </motion.h1>
-        </div>
-
-        {/* Tagline takes the former subtitle position */}
-        <div className="mt-7 flex w-full justify-center overflow-hidden px-4 md:mt-8">
+        <div className={styles.typography}>
           <motion.p
+            className={styles.eyebrow}
             variants={fromTop}
             initial="hidden"
             animate={textVisible ? 'visible' : 'hidden'}
-            className="hero-line-3 text-[clamp(0.62rem,1.45vw,1.05rem)] font-medium uppercase tracking-[0.14em]"
-            style={{
-              fontFamily: 'var(--font-roboto-mono)',
-              fontWeight: 500,
-              color: '#EF762B',
-              textShadow: '0 2px 8px rgba(0,0,0,0.55)',
-              letterSpacing: '0.14em',
-            }}
           >
-            ЗАКРИВАЙ НЕБО ВІД ВОРОЖИХ ОЧЕЙ РАЗОМ З НАМИ
+            <span className={styles.text}>93 окремий батальйон</span>
+            <svg className="absolute" width="0" height="0" aria-hidden="true" focusable="false">
+              <defs>
+                <filter id="hero-eyebrow-shadow" x="0" y="0" width="1" height="1" primitiveUnits="objectBoundingBox" colorInterpolationFilters="sRGB">
+                  {/* Only the lettering is inside the filter region. */}
+                  <feColorMatrix
+                    in="SourceGraphic"
+                    x={240 / POSTER.width}
+                    y="0"
+                    width={820 / POSTER.width}
+                    height="1"
+                    values="-1 0 2 0 0  -1 0 2 0 0  -1 0 2 0 0  0 0 0 1 0"
+                    result="neutralShadow"
+                  />
+                  <feBlend in="SourceGraphic" in2="neutralShadow" mode="darken" />
+                </filter>
+              </defs>
+            </svg>
+            <PosterSlice crop={EYEBROW} filter="url(#hero-eyebrow-shadow)" />
+          </motion.p>
+
+          <div className={styles.headlineFrame}>
+            <motion.h1
+              className={styles.headline}
+              variants={fromLeft}
+              initial="hidden"
+              animate={textVisible ? 'visible' : 'hidden'}
+            >
+              <span className={styles.text}>Радіоелектронної боротьби</span>
+              <PosterSlice crop={HEADLINE} highPriority />
+            </motion.h1>
+          </div>
+
+          <motion.p
+            className={styles.tagline}
+            variants={fromTop}
+            initial="hidden"
+            animate={textVisible ? 'visible' : 'hidden'}
+          >
+            <span className={styles.text}>Закривай небо від ворожих очей разом з нами</span>
+            <span className={styles.desktopTagline}>
+              <PosterSlice crop={TAGLINE} />
+            </span>
+            <span className={styles.mobileTagline}>
+              <PosterSlice crop={MOBILE_TAGLINE_FIRST} />
+              <PosterSlice crop={MOBILE_TAGLINE_SECOND} width={`${100 * MOBILE_TAGLINE_SECOND.width / MOBILE_TAGLINE_FIRST.width}%`} />
+            </span>
           </motion.p>
         </div>
 

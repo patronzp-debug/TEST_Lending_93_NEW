@@ -96,7 +96,7 @@ Cleanup:
 
 Framer Motion handles most reveal, layout and interaction animation:
 
-- Header splash to fixed logo transition with `LayoutGroup`, `AnimatePresence`, shared `layoutId`.
+- The header splash fades out with `AnimatePresence` as the fixed header brand appears.
 - Hero text entrance variants.
 - About word reveal and media-card reveal.
 - Recruitment path mobile progress line with `useScroll`/`useTransform`.
@@ -145,7 +145,7 @@ Media optimization:
 
 - `next/image` is used for logo, about images, gallery images and footer icons.
 - Hero and Smart War videos are webm, muted, autoplay, looped and `playsInline`.
-- The header logo in intro uses `priority`.
+- The splash uses a WebP image with eager loading and high fetch priority.
 - The first mobile gallery slide uses `priority`.
 
 Animation performance:

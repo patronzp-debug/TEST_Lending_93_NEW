@@ -250,11 +250,12 @@
   margin-bottom: 4px;
 }
 
-.disclosure > summary {
+.disclosureTrigger {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  width: 100%;
   min-height: 44px;
   padding: 8px 11px;
   border: 1px solid var(--line);
@@ -262,19 +263,20 @@
   color: #deddd9;
   font: 500 14px / 1.25 var(--font-oswald), sans-serif;
   list-style: none;
+  text-align: start;
   cursor: pointer;
 }
 
-.disclosure > summary::-webkit-details-marker {
+summary.disclosureTrigger::-webkit-details-marker {
   display: none;
 }
 
-.disclosure > summary > span {
+.disclosureTrigger > span {
   color: inherit;
   font: inherit;
 }
 
-.disclosure > summary svg,
+.disclosureTrigger svg,
 .detailSection svg,
 .benefitHeader h2 svg {
   flex: none;
@@ -290,7 +292,8 @@
   display: inline;
 }
 
-.disclosure[open] > summary svg {
+.disclosure[open] > summary svg,
+.disclosureTrigger[aria-expanded='true'] svg {
   transform: rotate(180deg);
 }
 
@@ -298,6 +301,10 @@
   display: grid;
   gap: 18px;
   padding-block: 12px 4px;
+}
+
+.expandedDescription[hidden] {
+  display: none;
 }
 
 .cta {
@@ -400,14 +407,14 @@
   height: 100%;
   max-height: none;
   margin: auto;
-  overflow: hidden;
+  overflow: clip;
   background: #0d0d0d;
   color: #f5f4f1;
 }
 
 .detail[open] {
   display: flex;
-  animation: detailEnter 180ms ease-out both;
+  animation: detailEnter 180ms ease-out;
 }
 
 .detail::backdrop {
@@ -421,6 +428,12 @@
 @keyframes detailEnter {
   from { opacity: 0; }
   to { opacity: 1; }
+}
+
+.detailBar,
+.detailFooter {
+  position: relative;
+  z-index: 1;
 }
 
 .detailBar {
@@ -455,6 +468,7 @@
   flex: 1;
   min-height: 0;
   overflow-y: auto;
+  contain: paint;
   overscroll-behavior: contain;
 }
 
@@ -676,10 +690,6 @@
     scroll-snap-align: none;
   }
 
-  .track:has(> li:nth-child(2n + 3):last-child)::after {
-    content: '';
-  }
-
   .cardPhoto {
     aspect-ratio: 1.35;
   }
@@ -722,6 +732,12 @@
   .detailBody,
   .detailFooter {
     padding-inline: 24px;
+  }
+}
+
+@media (768px <= width < 1200px) {
+  .track:has(> li:nth-child(2n + 3):last-child)::after {
+    content: '';
   }
 }
 
@@ -770,6 +786,19 @@
 
   .track > li:nth-child(4n + 1) {
     scroll-snap-align: start;
+  }
+
+  /* The last page needs the same scroll distance even when it has fewer cards. */
+  .track:has(> li:nth-child(n + 5):last-child:not(:nth-child(4n)))::after {
+    content: '';
+  }
+
+  .track:has(> li:nth-child(4n + 1):last-child)::after {
+    grid-column: span 3;
+  }
+
+  .track:has(> li:nth-child(4n + 2):last-child)::after {
+    grid-column: span 2;
   }
 }
 

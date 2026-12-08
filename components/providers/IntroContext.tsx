@@ -5,8 +5,8 @@ import { createContext, useContext, useState, useCallback } from 'react'
 /* ============================================================
    INTRO CONTEXT
    Shared state for the cinematic splash animation.
-   isIntro = true  → logo/title centered on screen (splash phase)
-   isIntro = false → logo/title fly to Header position
+   isIntro = true  → show splash artwork
+   isIntro = false → fade out the splash and reveal the header and hero
    ============================================================ */
 
 interface IntroContextValue {
