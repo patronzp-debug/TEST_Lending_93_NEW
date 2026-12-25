@@ -65,7 +65,7 @@ export const VACANCIES: VacancyItem[] = [
   {
     id: 'v26',
     slug: 'cimic-staff-sergeant',
-    title: 'Штаб-сержант 3 категорії групи цивільно-військового співробітництва',
+    title: 'Штаб-сержант 3 категорії групи ЦВС',
     category: 'administration',
     status: 'ВІДКРИТО',
     shortDescription: 'Взаємодія з цивільним населенням, владою та громадськими організаціями.',
